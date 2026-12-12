@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roots & Recipes</title>
+
+  <link rel="icon" href="./logo.png.jpeg" type="image/jpeg">
+  <link rel="shortcut icon" href="./logo.png.jpeg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="./logo.png.jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --gold-1:#b8862b;
+      --gold-2:#d9bf5a;
+      --green-soft:#9cb788;
+      --dark:#3f3727;
+      --muted:#7a7467;
+      --shadow:0 16px 38px rgba(120,94,35,0.12);
+      --hover-shadow:0 22px 50px rgba(184,134,43,0.22);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      font-family:'Poppins',sans-serif;
+      color:var(--dark);
+      background:
+        radial-gradient(circle at top left, rgba(184,134,43,0.14), transparent 25%),
+        radial-gradient(circle at top right, rgba(156,183,136,0.14), transparent 22%),
+        linear-gradient(135deg, #faf8f0 0%, #ffffff 40%, #f4efdd 100%);
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    .site-watermark{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .site-watermark img{
+      width:90vw;
+      max-width:1100px;
+      opacity:0.10;
+      filter:sepia(80%) saturate(120%) hue-rotate(10deg) brightness(0.9);
+      transform:rotate(-15deg);
+      object-fit:contain;
+    }
+
+    nav, section, footer{
+      position:relative;
+      z-index:2;
+    }
+
+    .custom-navbar{
+      background:rgba(250,248,240,0.92);
+      backdrop-filter:blur(12px);
+      box-shadow:0 8px 24px rgba(184,134,43,0.08);
+      border-bottom:1px solid rgba(184,134,43,0.12);
+    }
+
+    .brand-wrap{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      text-decoration:none;
+    }
+
+    .brand-logo{
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      object-fit:cover;
+      box-shadow:0 10px 22px rgba(184,134,43,0.22);
+      border:2px solid rgba(255,255,255,0.9);
+      background:#fff;
+      padding:2px;
+    }
+
+    .brand-text{
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.3rem;
+      font-weight:700;
+      color:var(--gold-1);
+      line-height:1;
+    }
+
+    .navbar .nav-link{
+      color:var(--dark);
+      font-weight:500;
+      border-radius:12px;
+      transition:all .28s ease;
+      padding:8px 14px !important;
+    }
+
+    .navbar .nav-link:hover{
+      color:var(--gold-1);
+      background:rgba(184,134,43,0.08);
+      transform:translateY(-1px);
+    }
+
+    .hero-section,
+    .menu-section,
+    .checkout-section{
+      padding:90px 0;
+    }
+
+    .status-section,
+    .thali-section,
+    .download-section{
+      padding:25px 0 10px;
+    }
+
+    .hero-section{
+      padding:115px 0 55px;
+      position:relative;
+    }
+
+    .hero-premium-wrap{
+      position:relative;
+    }
+
+    .hero-glass-card{
+      position:relative;
+      padding:34px 24px;
+      border-radius:28px;
+      text-align:center;
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      background:linear-gradient(135deg, rgba(72,53,18,0.94), rgba(184,134,43,0.88), rgba(217,191,90,0.74));
+      border:1px solid rgba(255,255,255,0.18);
+      box-shadow:0 24px 60px rgba(184,134,43,0.18);
+      overflow:hidden;
+    }
+
+    .hero-glass-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 28%);
+      pointer-events:none;
+    }
+
+    .hero-top-tag{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:.8rem;
+      font-weight:700;
+      color:#fff7d1;
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.16);
+      margin-bottom:14px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero-title-animated{
+      font-family:'Cormorant Garamond',serif;
+      font-size:3.3rem;
+      font-weight:700;
+      color:#fff;
+      margin-bottom:10px;
+      animation:heroFloat 3s ease-in-out infinite;
+      position:relative;
+      z-index:2;
+      text-shadow:0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .hero-title-animated span{
+      color:#fff7d1;
+    }
+
+    .hero-mini-badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:.82rem;
+      font-weight:700;
+      color:#fff;
+      background:rgba(255,255,255,0.14);
+      border:1px solid rgba(255,255,255,0.18);
+      margin-bottom:18px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero-cta-wrap{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero-btn{
+      min-width:180px;
+      padding:13px 20px;
+      border-radius:14px;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:.3s ease;
+      color:#fff;
+      background:linear-gradient(135deg,#5e4511,#b8862b,#d9bf5a);
+      box-shadow:0 14px 30px rgba(63,55,39,0.22);
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero-btn:hover{
+      color:#fff;
+      transform:translateY(-3px);
+      box-shadow:0 18px 36px rgba(63,55,39,0.28);
+    }
+
+    @keyframes heroFloat{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-4px);}
+    }
+
+    .hero-card,
+    .thali-card,
+    .download-card,
+    .form-card,
+    .summary-card,
+    .status-card{
+      background:rgba(255,255,255,0.92);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(184,134,43,0.12);
+      position:relative;
+      overflow:hidden;
+      transition:transform .35s ease, box-shadow .35s ease;
+    }
+
+    .hero-card:hover,
+    .thali-card:hover,
+    .download-card:hover,
+    .form-card:hover,
+    .summary-card:hover,
+    .status-card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--hover-shadow);
+    }
+
+    .hero-badge,
+    .special-tag,
+    .status-pill{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:.85rem;
+      font-weight:700;
+    }
+
+    .status-pill.pending{
+      background:linear-gradient(135deg,#5d84d6,#8db0f8);
+      color:#fff;
+    }
+
+    .status-pill.accepted{
+      background:linear-gradient(135deg,#329f59,#6cc788);
+      color:#fff;
+    }
+
+    .special-tag{
+      background:linear-gradient(135deg,var(--gold-1), var(--gold-2));
+      color:#fff;
+      margin-bottom:14px;
+    }
+
+    .hero-pill-wrap{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+      justify-content:center;
+    }
+
+    .info-pill{
+      background:#f7f1dd;
+      color:#947319;
+      border:1px solid rgba(184,134,43,0.14);
+      border-radius:999px;
+      padding:8px 14px;
+      font-weight:600;
+      box-shadow:0 8px 18px rgba(184,134,43,0.07);
+    }
+
+    .section-head{
+      margin-bottom:34px;
+    }
+
+    .section-head h2{
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.8rem;
+      font-weight:700;
+      color:var(--gold-1);
+      margin-bottom:6px;
+    }
+
+    .section-head p{color:var(--muted)}
+
+    .status-card{padding:32px}
+
+    .status-card h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.2rem;
+      color:var(--gold-1);
+    }
+
+    .eta-box{
+      padding:22px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#fffaf0,#ffffff);
+      border:1px solid rgba(184,134,43,0.14);
+      box-shadow:0 14px 28px rgba(184,134,43,0.08);
+    }
+
+    .eta-value{
+      font-weight:700;
+      color:var(--gold-1);
+    }
+
+    .thali-card{
+      padding:38px;
+      background:linear-gradient(180deg,#fff,#fcf8ea);
+    }
+
+    .thali-card h2{
+      font-family:'Cormorant Garamond',serif;
+      color:var(--gold-1);
+      font-size:2.6rem;
+    }
+
+    .price-tag{
+      margin-top:16px;
+      font-size:2rem;
+      font-weight:800;
+      color:var(--gold-1);
+    }
+
+    .download-card{
+      text-align:center;
+      padding:34px;
+      background:linear-gradient(135deg,#fcf8ea,#ffffff);
+    }
+
+    .download-card h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.2rem;
+      color:var(--gold-1);
+    }
+
+    .menu-filter-wrap{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:center;
+    }
+
+    .menu-filter-btn{
+      border:none;
+      background:#fff;
+      color:var(--dark);
+      border:1px solid rgba(184,134,43,0.18);
+      border-radius:999px;
+      padding:10px 18px;
+      font-weight:600;
+      box-shadow:0 8px 20px rgba(184,134,43,0.08);
+      transition:.3s ease;
+      cursor:pointer;
+    }
+
+    .menu-filter-btn:hover,
+    .menu-filter-btn.active{
+      background:linear-gradient(135deg,var(--gold-1), var(--gold-2));
+      color:#fff;
+      transform:translateY(-2px);
+    }
+
+    .menu-card{
+      background:rgba(255,255,255,0.96);
+      border-radius:22px;
+      padding:18px;
+      height:100%;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(184,134,43,0.12);
+      transition:transform .35s ease, box-shadow .35s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .menu-card::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      height:5px;
+      background:linear-gradient(90deg,var(--gold-1), var(--gold-2), var(--green-soft));
+    }
+
+    .menu-card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--hover-shadow);
+    }
+
+    .menu-card img{
+      width:100%;
+      height:190px;
+      object-fit:cover;
+      border-radius:18px;
+      margin-bottom:14px;
+      box-shadow:0 14px 28px rgba(0,0,0,0.12);
+      transition:transform .35s ease;
+    }
+
+    .menu-card:hover img{
+      transform:scale(1.04);
+    }
+
+    .menu-category-badge{
+      display:inline-block;
+      font-size:.75rem;
+      font-weight:700;
+      color:var(--gold-1);
+      background:#fcf5dd;
+      border-radius:999px;
+      padding:6px 10px;
+    }
+
+    .food-type-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:.78rem;
+      font-weight:700;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,0.06);
+    }
+
+    .food-type-badge.veg{
+      background:#eefbf0;
+      color:#1f8f3a;
+    }
+
+    .food-type-badge.non-veg{
+      background:#fff1f1;
+      color:#d93025;
+    }
+
+    .food-dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      display:inline-block;
+    }
+
+    .food-dot.veg{background:#1f8f3a}
+    .food-dot.non-veg{background:#d93025}
+
+    .qty-control{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:#fff9ec;
+      border:1px solid rgba(184,134,43,0.15);
+      border-radius:14px;
+      padding:8px 10px;
+    }
+
+    .qty-btn{
+      width:34px;
+      height:34px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--gold-1), var(--gold-2));
+      color:#fff;
+      font-size:1.1rem;
+      font-weight:700;
+      line-height:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 8px 18px rgba(184,134,43,0.16);
+      cursor:pointer;
+    }
+
+    .qty-btn:hover{
+      transform:translateY(-1px);
+    }
+
+    .qty-box{
+      width:68px;
+      border-radius:14px;
+      border:1px solid #e5e7eb;
+      padding:8px;
+      text-align:center;
+      font-weight:700;
+      background:#fff;
+      color:var(--gold-1);
+    }
+
+    .form-card,
+    .summary-card{
+      padding:32px;
+    }
+
+    .form-card h2,
+    .summary-card h4,
+    .menu-download-content h2,
+    .menu-download-content h3,
+    .print-menu-content h2{
+      font-family:'Cormorant Garamond',serif;
+      color:var(--gold-1);
+      font-weight:700;
+    }
+
+    .payment-box{
+      padding:18px;
+      border-radius:18px;
+      background:linear-gradient(180deg,#fffaf0,#fff);
+      border:1px dashed rgba(184,134,43,0.45);
+    }
+
+    .upi-pill{
+      display:inline-block;
+      background:#3b3429;
+      color:#fff;
+      border-radius:12px;
+      padding:10px 14px;
+      box-shadow:0 10px 20px rgba(59,52,41,0.15);
+    }
+
+    .payment-qr-box{
+      background:#ffffff;
+      padding:12px;
+      border-radius:14px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+      display:inline-block;
+      overflow:hidden;
+    }
+
+    .payment-qr-img{
+      width:150px;
+      height:150px;
+      object-fit:contain;
+      transition:transform 0.35s ease;
+      cursor:pointer;
+    }
+
+    .payment-qr-box:hover .payment-qr-img{
+      transform:scale(1.4);
+    }
+
+    .payment-qr-box:hover{
+      box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .qr-text{
+      font-size:13px;
+      color:#666;
+      margin-top:6px;
+    }
+
+    .form-control,
+    .form-select{
+      border-radius:14px;
+      padding:12px 14px;
+      border:1px solid #e6e1d3;
+    }
+
+    .form-control:focus,
+    .form-select:focus{
+      border-color:#d4b763;
+      box-shadow:0 0 0 .2rem rgba(212,183,99,0.18);
+    }
+
+    .summary-card{
+      position:sticky;
+      top:100px;
+    }
+
+    .summary-row{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:12px;
+      color:#5b5548;
+    }
+
+    .total-row{
+      font-size:1.15rem;
+      font-weight:700;
+      color:var(--gold-1);
+    }
+
+    .order-item{
+      background:#fffaf1;
+      border-radius:14px;
+      padding:10px 12px;
+      margin-bottom:10px;
+      border:1px solid rgba(184,134,43,0.08);
+      box-shadow:0 8px 16px rgba(184,134,43,0.05);
+    }
+
+    .btn-main{
+      background:linear-gradient(135deg,var(--gold-1), var(--gold-2), #cfa73c);
+      color:#fff;
+      border:none;
+      border-radius:14px;
+      padding:12px 22px;
+      font-weight:600;
+      box-shadow:0 12px 24px rgba(184,134,43,0.22);
+      transition:.3s ease;
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn-main:hover{
+      color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 18px 30px rgba(184,134,43,0.28);
+    }
+
+    .btn-soft{
+      background:#fff;
+      border:1px solid #eadfbb;
+      color:var(--dark);
+      border-radius:14px;
+      padding:12px 20px;
+      font-weight:600;
+      box-shadow:0 10px 18px rgba(120,94,35,0.05);
+      transition:.3s ease;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn-soft:hover{
+      background:#fcf7ea;
+      transform:translateY(-2px);
+    }
+
+    .menu-download-sheet{
+      position:fixed;
+      inset:0;
+      background:rgba(48, 40, 23, 0.62);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:1060;
+    }
+
+    .menu-download-sheet.show{
+      display:flex;
+    }
+
+    .menu-download-content{
+      width:100%;
+      max-width:980px;
+      max-height:90vh;
+      overflow:auto;
+      background:
+        linear-gradient(135deg, #fffaf0 0%, #fffdf8 50%, #f7f1dd 100%);
+      border-radius:28px;
+      padding:32px;
+      box-shadow:0 28px 55px rgba(0,0,0,0.2);
+      border:3px solid rgba(184,134,43,0.18);
+      position:relative;
+    }
+
+    .menu-download-content::before{
+      content:'';
+      position:absolute;
+      inset:14px;
+      border:1.5px dashed rgba(184,134,43,0.22);
+      border-radius:22px;
+      pointer-events:none;
+    }
+
+    .download-menu-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      padding:20px 22px;
+      border-radius:22px;
+      background:linear-gradient(135deg, rgba(184,134,43,0.12), rgba(217,191,90,0.18), rgba(156,183,136,0.16));
+      border:1px solid rgba(184,134,43,0.16);
+      box-shadow:0 12px 28px rgba(184,134,43,0.10);
+      margin-bottom:26px;
+      position:relative;
+      z-index:1;
+    }
+
+    .download-brand-wrap{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .download-brand-logo{
+      width:110px;
+      height:110px;
+      border-radius:20px;
+      object-fit:cover;
+      background:#fff;
+      padding:10px;
+      border:2px solid rgba(184,134,43,0.20);
+      box-shadow:0 12px 24px rgba(184,134,43,0.16);
+    }
+
+    .download-brand-text h2{
+      margin-bottom:4px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.5rem;
+      color:var(--gold-1);
+    }
+
+    .download-brand-text p{
+      margin:0;
+      color:var(--muted);
+      font-weight:500;
+    }
+
+    .download-highlight-wrap{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .download-highlight{
+      background:#fff;
+      color:var(--gold-1);
+      border:1px solid rgba(184,134,43,0.14);
+      border-radius:999px;
+      padding:8px 14px;
+      font-size:.85rem;
+      font-weight:700;
+      box-shadow:0 8px 18px rgba(184,134,43,0.08);
+    }
+
+    .download-category{
+      border:1px solid rgba(184,134,43,0.16);
+      border-radius:20px;
+      padding:20px;
+      background:linear-gradient(180deg,#ffffff,#fffaf0);
+      height:100%;
+      box-shadow:0 14px 28px rgba(184,134,43,0.08);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .download-category::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      height:5px;
+      background:linear-gradient(90deg,var(--gold-1), var(--gold-2), var(--green-soft));
+    }
+
+    .download-category h5{
+      color:var(--gold-1);
+      font-weight:800;
+      margin-bottom:16px;
+      font-size:1.2rem;
+    }
+
+    .download-menu-row{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      padding:10px 0;
+      border-bottom:1px dashed #eadcb3;
+    }
+
+    .download-menu-row:last-child{
+      border-bottom:none;
+    }
+
+    .download-menu-row span{
+      color:#4b453a;
+      font-weight:500;
+    }
+
+    .download-menu-row strong{
+      color:var(--gold-1);
+      font-weight:800;
+    }
+
+    .menu-download-title-box{
+      text-align:center;
+      margin-bottom:24px;
+      position:relative;
+      z-index:1;
+    }
+
+    .menu-download-title-box h3{
+      font-family:'Cormorant Garamond',serif;
+      color:var(--gold-1);
+      font-size:2.3rem;
+      margin-bottom:6px;
+    }
+
+    .menu-download-title-box p{
+      color:var(--muted);
+      margin-bottom:0;
+    }
+
+    .floating-cart-icon{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--gold-1), var(--gold-2));
+      color:#fff;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      z-index:1200;
+      box-shadow:0 16px 35px rgba(184,134,43,0.28);
+      transition:transform .3s ease, box-shadow .3s ease;
+    }
+
+    .floating-cart-icon.show{
+      display:flex;
+    }
+
+    .floating-cart-icon:hover{
+      transform:translateY(-3px) scale(1.04);
+      box-shadow:0 20px 40px rgba(184,134,43,0.35);
+    }
+
+    .cart-icon{
+      font-size:1.6rem;
+      line-height:1;
+    }
+
+    .cart-count{
+      position:absolute;
+      top:-6px;
+      right:-4px;
+      min-width:24px;
+      height:24px;
+      padding:0 6px;
+      border-radius:999px;
+      background:#e53935;
+      color:#fff;
+      font-size:.75rem;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:2px solid #fff;
+    }
+
+    .whatsapp-choice-btn{
+      width:100%;
+      text-align:left;
+      padding:14px 16px;
+      border-radius:14px;
+      border:1px solid rgba(184,134,43,0.15);
+      background:#fffaf1;
+      font-weight:600;
+      transition:.2s ease;
+      cursor:pointer;
+    }
+
+    .whatsapp-choice-btn:hover{
+      background:#fdf3d9;
+      transform:translateY(-1px);
+    }
+
+    .sparkle{
+      position:fixed;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      pointer-events:none;
+      background:radial-gradient(circle, rgba(255,255,255,0.95), rgba(217,191,90,0.92), rgba(156,183,136,0.18));
+      box-shadow:0 0 14px rgba(217,191,90,0.82), 0 0 22px rgba(184,134,43,0.35);
+      animation:sparkleFly .8s ease-out forwards;
+      z-index:2000;
+    }
+
+    @keyframes sparkleFly{
+      from{
+        transform:translate(0,0) scale(1);
+        opacity:1;
+      }
+      to{
+        transform:translate(var(--x),var(--y)) scale(.1);
+        opacity:0;
+      }
+    }
+
+    .footer{
+      background:linear-gradient(135deg, #faf6ea, #fff);
+      border-top:1px solid rgba(184,134,43,0.12);
+      color:#6b7280;
+      padding:35px 0;
+    }
+
+    #enquiry .summary-card h3{
+      color:var(--gold-1);
+      font-weight:800;
+    }
+
+    .print-menu-wrapper{
+      display:none;
+    }
+
+    .print-menu-content p{
+      color:#6b7280;
+    }
+
+    .checkout-help-box{
+      padding:16px;
+      border-radius:16px;
+      background:#fff8e8;
+      border:1px solid rgba(184,134,43,0.18);
+      margin-top:18px;
+    }
+
+    .minimum-order-note{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:12px;
+      background:#fff8e8;
+      color:#8a6b16;
+      font-size:.92rem;
+      font-weight:600;
+      border:1px solid rgba(184,134,43,0.14);
+    }
+
+    .order-time-badge{
+      display:inline-block;
+      margin-top:14px;
+      padding:10px 16px;
+      border-radius:999px;
+      font-size:.9rem;
+      font-weight:700;
+      background:rgba(255,255,255,0.14);
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.18);
+      position:relative;
+      z-index:2;
+    }
+
+    .order-time-badge.closed{
+      background:linear-gradient(135deg,#8b1e1e,#d93025);
+      color:#fff;
+    }
+
+    .order-window-note{
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:#fff8e8;
+      color:#8a6b16;
+      font-size:.92rem;
+      font-weight:600;
+      border:1px solid rgba(184,134,43,0.14);
+    }
+
+    .order-window-note.closed{
+      background:#fff1f1;
+      color:#c62828;
+      border-color:rgba(217,48,37,0.18);
+    }
+
+    .floating-menu-toggle{
+      position:fixed;
+      left:20px;
+      bottom:20px;
+      z-index:1200;
+    }
+
+    .floating-menu-main-btn{
+      width:64px;
+      height:64px;
+      border:none;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--gold-1), var(--gold-2));
+      color:#fff;
+      font-size:1.5rem;
+      box-shadow:0 16px 35px rgba(184,134,43,0.28);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:transform .3s ease, box-shadow .3s ease;
+    }
+
+    .floating-menu-main-btn:hover{
+      transform:translateY(-3px) scale(1.04);
+      box-shadow:0 20px 40px rgba(184,134,43,0.35);
+    }
+
+    .floating-menu-panel{
+      position:absolute;
+      left:0;
+      bottom:78px;
+      width:220px;
+      padding:14px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.98);
+      border:1px solid rgba(184,134,43,0.14);
+      box-shadow:0 18px 40px rgba(0,0,0,0.14);
+      display:none;
+      backdrop-filter:blur(12px);
+    }
+
+    .floating-menu-panel.show{
+      display:block;
+    }
+
+    .floating-menu-panel .floating-filter-btn{
+      width:100%;
+      text-align:left;
+      margin-bottom:10px;
+      border:none;
+      border-radius:14px;
+      padding:11px 14px;
+      font-weight:600;
+      background:#fff8eb;
+      color:var(--dark);
+      transition:.25s ease;
+      cursor:pointer;
+    }
+
+    .floating-menu-panel .floating-filter-btn:last-child{
+      margin-bottom:0;
+    }
+
+    .floating-menu-panel .floating-filter-btn:hover,
+    .floating-menu-panel .floating-filter-btn.active{
+      background:linear-gradient(135deg,var(--gold-1), var(--gold-2));
+      color:#fff;
+      transform:translateX(2px);
+    }
+
+
+    .sticky-menu-search-wrap{
+      position:sticky;
+      top:88px;
+      z-index:900;
+      background:rgba(250,248,240,0.94);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border:1px solid rgba(184,134,43,0.14);
+      border-radius:24px;
+      padding:16px;
+      margin-bottom:26px;
+      box-shadow:0 16px 35px rgba(120,94,35,0.14);
+    }
+
+    .sticky-search-title{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:8px;
+      margin-bottom:12px;
+      color:var(--gold-1);
+      font-weight:800;
+      font-size:.95rem;
+    }
+
+    #menuSearchInput{
+      border-radius:999px;
+      padding:14px 20px;
+      font-size:16px;
+      border:1px solid rgba(184,134,43,0.24);
+      box-shadow:0 10px 24px rgba(184,134,43,0.10);
+      background:rgba(255,255,255,0.98);
+    }
+
+    #menuSearchInput:focus{
+      border-color:var(--gold-1);
+      box-shadow:0 0 0 .2rem rgba(184,134,43,0.16);
+    }
+
+    .sticky-menu-search-wrap .menu-filter-wrap{
+      max-height:58px;
+      overflow-x:auto;
+      overflow-y:hidden;
+      flex-wrap:nowrap;
+      justify-content:flex-start;
+      padding:4px 2px 8px;
+      scrollbar-width:thin;
+    }
+
+    .sticky-menu-search-wrap .menu-filter-btn{
+      white-space:nowrap;
+      flex:0 0 auto;
+    }
+
+    @media print{
+      body *{visibility:hidden !important}
+
+      #printMenuWrapper,
+      #printMenuWrapper *{
+        visibility:visible !important;
+      }
+
+      #printMenuWrapper{
+        display:block !important;
+        position:absolute;
+        left:0;
+        top:0;
+        width:100%;
+        background:#fff;
+        padding:20px;
+        z-index:9999;
+      }
+
+      .print-menu-content{width:100%}
+
+      .download-menu-row,
+      .download-category{
+        break-inside:avoid;
+        page-break-inside:avoid;
+      }
+
+      .no-print{display:none !important}
+      .floating-menu-toggle,
+      .floating-cart-icon{display:none !important}
+    }
+
+    @media (max-width:991px){
+      .sticky-menu-search-wrap{top:78px; padding:14px; border-radius:20px}
+      .hero-section{padding:105px 0 60px}
+      .summary-card{position:static}
+      .site-watermark img{width:180px}
+      .download-brand-wrap{justify-content:center;text-align:center}
+      .download-menu-header{justify-content:center}
+      .hero-title-animated{font-size:2.8rem}
+      .hero-btn{width:100%;min-width:unset}
+      .brand-logo{width:56px;height:56px}
+      .brand-text{font-size:2rem}
+    }
+
+    @media (max-width:576px){
+      .sticky-menu-search-wrap{top:72px; margin-left:-4px; margin-right:-4px}
+      .sticky-search-title{font-size:.88rem}
+      .sticky-menu-search-wrap .menu-filter-wrap{max-height:54px}
+      .menu-filter-btn{padding:9px 14px; font-size:.9rem}
+      .hero-glass-card{
+        padding:30px 18px;
+        border-radius:22px;
+      }
+
+      .hero-title-animated{font-size:2.3rem}
+      .brand-logo{width:50px;height:50px}
+      .brand-text{font-size:1.7rem}
+      .floating-menu-panel{width:200px}
+    }
+
+    /* Refined theme */
+    :root{--gold-1:#97701f;--olive:#38430f;--shadow:0 8px 24px rgba(56,67,15,.07)}
+    body{background:#fbfaf6}
+    .site-watermark{display:none}
+    .section-head h2,.thali-card h2,.download-card h3,.status-card h3,.form-card h2,.summary-card h4{color:var(--olive)}
+    .btn-main,.qty-btn,.menu-filter-btn.active,.menu-filter-btn:hover,.floating-menu-main-btn,.floating-cart-icon,
+    .floating-menu-panel .floating-filter-btn.active,.floating-menu-panel .floating-filter-btn:hover{background:var(--gold-1);box-shadow:none}
+    .hero-card:hover,.thali-card:hover,.download-card:hover,.form-card:hover,.summary-card:hover,.status-card:hover,.menu-card:hover{transform:none;box-shadow:var(--shadow)}
+    .menu-card:hover img{transform:none}
+    .hero-section{min-height:78vh;display:flex;align-items:flex-end;padding:130px 0 64px;margin-bottom:12px;color:#fff;
+      background:linear-gradient(0deg,rgba(22,26,6,.88),rgba(22,26,6,.25)),url('https://wallpaperaccess.com/full/11262727.jpg') center/cover,#38430f}
+    .hero-section h1{font:700 clamp(2.5rem,7vw,4.6rem)/1.05 'Cormorant Garamond',serif;max-width:13ch;margin-bottom:14px}
+    .hero-section p{max-width:44ch;margin-bottom:24px}
+    .hero-section .order-time-badge{display:table;margin-top:18px}
+    .menu-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-content:start;padding:14px;border-radius:16px}
+    .menu-card::before{display:none}
+    .menu-card>*{grid-column:2}
+    .menu-card>img{grid-column:1;grid-row:1/span 6;width:112px;height:112px;border-radius:12px;margin:0;box-shadow:none}
+    .menu-card h5{font-size:1rem}
+    .menu-card .badge{background:none!important;color:var(--olive)!important;padding:0!important;font-size:1rem}
+    .menu-card p,.menu-card label,.menu-category-badge{display:none}
+    .menu-card .form-select{padding:6px 32px 6px 10px;font-size:.85rem;margin-bottom:0!important}
+    .menu-card .mt-3{margin-top:8px!important}
+    .menu-card .qty-control{padding:3px;gap:4px}
+    .menu-card .qty-btn{width:30px;height:30px}
+    .menu-card .qty-box{width:38px;padding:3px}
+    .menu-card .btn-main{padding:7px 14px;font-size:.85rem}
+    .footer{background:var(--olive);color:#eee9d6}
+    .footer .text-muted{color:#cfc9ae!important}
+    @media (max-width:576px){
+      .menu-card{grid-template-columns:84px minmax(0,1fr);column-gap:12px;padding:12px}
+      .menu-card>img{width:84px;height:84px}
+      #menuContainer{--bs-gutter-y:.75rem}
+    }
+
+    .thali-card.thali-special{background:#0b1630;color:#fff;border:0;border-bottom:6px solid #fbd308}
+    .thali-card.thali-special h2{color:#fff;font-size:clamp(2.4rem,6vw,3.6rem)}
+    .thali-special .price-tag{color:#fbd308;font-size:2.8rem;margin:0}
+    .thali-special .price-tag small{font-size:1rem;color:#fff}
+    .month-pass{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding:12px 16px;border:1px dashed #fbd308;border-radius:14px}
+    .hero-section{background:linear-gradient(0deg,rgba(11,22,48,.96) 38%,rgba(11,22,48,.15)),url('thali.png') center 100px/min(720px,96%) no-repeat,#0b1630}
+
+    /* Navy and champagne gold finish */
+    :root{--navy:#0b1630;--champ:#d8b765;--gold-1:#8c6a1f;--radius:14px;--shadow:0 10px 30px rgba(11,22,48,.06)}
+    body{background:#faf8f3;color:#1d2438}
+    .custom-navbar{background:rgba(11,22,48,.96);border-bottom:1px solid rgba(216,183,101,.35);box-shadow:none}
+    .brand-text,.navbar .nav-link:hover{color:var(--champ)}
+    .navbar .nav-link{color:#f4efe2}
+    .navbar-toggler{border-color:rgba(216,183,101,.5)}
+    .navbar-toggler-icon{filter:invert(1)}
+    .brand-logo{width:52px;height:52px;border:1px solid var(--champ);box-shadow:none}
+    .btn-main,.qty-btn,.menu-filter-btn.active,.menu-filter-btn:hover,.floating-menu-main-btn,.floating-cart-icon,
+    .floating-menu-panel .floating-filter-btn.active,.floating-menu-panel .floating-filter-btn:hover{background:var(--champ);color:var(--navy)}
+    .btn-main:hover{color:var(--navy);background:#e6ca85}
+    .btn,.menu-filter-btn{border-radius:8px}
+    .section-head h2,.download-card h3,.status-card h3,.form-card h2,.summary-card h4{color:var(--navy)}
+    .section-head h2::after{content:'';display:block;width:56px;height:2px;margin:12px auto;background:var(--champ)}
+    .menu-section,.checkout-section{padding:96px 0}
+    .status-card,.download-card,.form-card,.summary-card,.menu-card{background:#fff;border:1px solid #ebe4d2}
+    .status-card,.download-card{box-shadow:none}
+    .menu-card:hover{border-color:var(--champ)}
+    .menu-card .badge{color:var(--gold-1)!important}
+    .sticky-menu-search-wrap{background:rgba(250,248,243,.97);border:0;border-bottom:1px solid #e6dcc0;border-radius:0;box-shadow:none}
+    .sticky-search-title{display:none}
+    #menuSearchInput,.form-control,.form-select{border-radius:8px;box-shadow:none}
+    .footer{background:var(--navy);border-top:3px solid var(--champ)}
+
+    /* Welcome screen */
+    #welcome{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;
+      background:radial-gradient(circle at 50% 40%,#1a2a52,#0b1630 70%);animation:welcomeOut .7s ease 2.3s forwards}
+    #welcome img{width:132px;height:132px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #d8b765;animation:rise .8s ease both}
+    #welcome p{color:#f4efe2;letter-spacing:.12em;margin:22px 0 2px;animation:rise .8s ease .3s both}
+    #welcome h2{font:700 clamp(2.6rem,10vw,4.8rem)/1.1 'Cormorant Garamond',serif;color:#d8b765;margin:0;animation:rise .8s ease .5s both}
+    #welcome span{display:block;height:2px;width:120px;background:#d8b765;margin:20px auto 0;animation:draw .9s ease .9s both}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+    @keyframes draw{from{width:0}}
+    @keyframes welcomeOut{to{opacity:0;visibility:hidden}}
+    @media (prefers-reduced-motion:reduce){#welcome{display:none}}
+
+    /* Layout and alignment */
+    section[id]{scroll-margin-top:80px}
+    .hero-section{display:block;min-height:0;margin:0;padding:150px 0 150px;background:radial-gradient(circle at 50% 0,#1f3160,#0b1630 70%)}
+    .hero-section h1{max-width:16ch;margin:0 auto 16px}
+    .hero-section p{margin:0 auto 28px;color:#d9d6cc}
+    .hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+    .hero-outline,.hero-outline:hover{border:1px solid #d8b765;color:#f4efe2;padding:12px 22px}
+    .hero-section .order-time-badge{margin:24px auto 0}
+    .thali-section{padding:0;margin-top:-90px}
+    .thali-card.thali-special{padding:28px;border:1px solid rgba(216,183,101,.45);border-radius:22px;background:#101d3d;box-shadow:0 30px 60px rgba(11,22,48,.25)}
+    .thali-photo{display:block;width:100%;height:auto;border-radius:14px}
+    .download-section{padding:72px 0 0}
+    .menu-section,.checkout-section{padding:80px 0}
+    #enquiry{padding-top:0}
+    .navbar .btn-main{padding:9px 18px}
+    .footer{padding-bottom:110px}
+    @media (max-width:991px){
+      .thali-info{text-align:center}
+      .thali-info .month-pass{justify-content:center}
+      #navMenu{padding:10px 0}
+      #navMenu .btn-main{display:flex;margin-top:8px}
+    }
+    @media (max-width:576px){
+      .brand-wrap{gap:10px;margin-right:8px}
+      .brand-logo{width:44px;height:44px}
+      .brand-text{font-size:1.5rem}
+      .hero-section{padding:116px 0 130px}
+      .hero-actions .btn{flex:1 1 100%}
+      .thali-card.thali-special{padding:16px}
+      .form-card,.summary-card{padding:20px}
+      .download-card{padding:24px 16px}
+      .download-card .btn,#checkoutForm .btn,#enquiryForm .btn{width:100%}
+      .menu-section,.checkout-section{padding:56px 0}
+      #enquiry{padding-top:0}
+    }
+  </style>
+</head>
+<body>
+
+  <div id="welcome" onclick="this.remove()">
+    <div>
+      <img src="logo.png.jpeg" alt="">
+      <p>Welcome to</p>
+      <h2>Roots &amp; Recipes</h2>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="site-watermark">
+    <img src="logo.png.jpeg" alt="Roots & Recipes Watermark">
+  </div>
+
+  <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand brand-wrap" href="#home">
+        <img src="logo.png.jpeg" alt="Roots & Recipes Logo" class="brand-logo">
+        <span class="brand-text">Roots &amp; Recipes</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#checkout">Checkout</a></li>
+          <li class="nav-item"><a class="nav-link" href="#enquiry">Room Enquiry</a></li>
+          <li class="nav-item ms-lg-2"><a href="#checkout" class="btn btn-main">Order Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section" id="home">
+    <div class="container text-center">
+      <h1>Home-style meals, delivered to your room</h1>
+      <p>Freshly cooked for delivery or dine-in at Roots &amp; Recipes.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-main">Order now</a>
+        <a href="#thali" class="btn hero-outline">Today’s thali</a>
+      </div>
+      <div class="order-time-badge" id="heroOrderTimeBadge">Orders Open: 11:00 AM to 10:00 PM</div>
+    </div>
+  </section>
+
+  <section class="thali-section" id="thali">
+    <div class="container">
+      <div class="thali-card thali-special">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7"><img src="thali.jpg" alt="Indian Thali in a black tray" class="thali-photo"></div>
+          <div class="col-lg-5 thali-info">
+            <h2>Indian Thali</h2>
+            <div class="price-tag">₹150 <small>+ ₹10 packing</small></div>
+            <p class="my-3">4 Roti, Paneer Sabji, Dal, Raita, Rice, Sweets, Salad and Pickle</p>
+            <button class="btn btn-main" onclick="quickAddThali()">Add Thali</button>
+            <div class="month-pass">
+              <span>Month Pass starts from <strong>₹2500</strong></span>
+              <button type="button" class="btn btn-soft" onclick="sendMessageToWhatsapp(orderWhatsappNumbers,'Hi Roots & Recipes, I want details of the Thali Month Pass.','Month Pass')">Ask on WhatsApp</button>
+            </div>
+            <p class="small mb-0 mt-3">Delivery charges applicable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download-section">
+    <div class="container">
+      <div class="download-card sparkle-target">
+        <h3>Download Full Menu</h3>
+        <p class="text-muted">View or download the menu as PDF.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <button class="btn btn-main" onclick="handleViewMenu()">View Downloadable Menu</button>
+          <button class="btn btn-soft" onclick="handleDownloadMenu()">Download Menu PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-head text-center">
+        <h2>Explore Our Menu</h2>
+        <p>Choose by category and add items with quantity controls.</p>
+      </div>
+
+      <div class="sticky-menu-search-wrap sparkle-target">
+        <div class="sticky-search-title">Search the menu</div>
+        <div class="row justify-content-center mb-3">
+          <div class="col-md-8 col-lg-6">
+            <input
+              type="text"
+              id="menuSearchInput"
+              class="form-control"
+              placeholder="Search food... Paneer, Maggi, Chicken"
+              oninput="renderMenu()"
+            >
+          </div>
+        </div>
+
+        <div class="menu-filter-wrap mb-0">
+          <button class="menu-filter-btn active" onclick="filterMenu('all', this)">All Menu</button>
+          <button class="menu-filter-btn" onclick="filterMenu('thali', this)">Thali</button>
+          <button class="menu-filter-btn" onclick="filterMenu('snacks', this)">Snacks</button>
+          <button class="menu-filter-btn" onclick="filterMenu('main-course', this)">Main Course</button>
+          <button class="menu-filter-btn" onclick="filterMenu('bread-rice', this)">Bread & Rice</button>
+          <button class="menu-filter-btn" onclick="filterMenu('beverages', this)">Beverages</button>
+          <button class="menu-filter-btn" onclick="filterMenu('chicken', this)">Non Veg</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="menuContainer"></div>
+    </div>
+  </section>
+
+  <section class="checkout-section" id="checkout">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+
+        <div class="col-lg-5 order-1 order-lg-1">
+          <div class="summary-card sparkle-target">
+            <h4>Checkout Page</h4>
+
+            <div class="checkout-help-box">
+              <strong>Need help after ordering?</strong><br>
+              <span class="small text-muted">For any query regarding your order, you can call the cook directly.</span>
+              <div class="mt-2">
+                <a href="tel:+919310805191" class="btn btn-main btn-sm">📞 Call Cook: 919310805191</a>
+              </div>
+            </div>
+
+            <div id="cartItems" class="mb-3 mt-3">
+              <p class="text-muted mb-0">No items selected yet.</p>
+            </div>
+            <hr>
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotalAmount">₹0</strong></div>
+            <div class="summary-row"><span>Packing</span><strong id="packingAmount">₹0</strong></div>
+            <div class="summary-row"><span>Convenience</span><strong id="feeAmount">₹0</strong></div>
+            <div class="summary-row total-row"><span>Total</span><strong id="totalAmount">₹0</strong></div>
+            <div class="minimum-order-note">
+              Minimum order amount for food delivery: ₹50
+            </div>
+            <div class="order-window-note" id="orderWindowNote">
+              Orders are accepted only between 11:00 AM and 10:00 PM.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 order-2 order-lg-2">
+          <div class="form-card sparkle-target">
+            <h2>Checkout Details</h2>
+            <p class="text-muted">Fill your information and send the order to WhatsApp.</p>
+
+            <form id="checkoutForm" class="row g-3 mt-1">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Name</label>
+                <input type="text" class="form-control" id="customerName" placeholder="Enter full name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Room Number</label>
+                <input type="text" class="form-control" id="roomNumber" placeholder="Example: 204" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">WhatsApp Number</label>
+                <input type="tel" class="form-control" id="customerWhatsapp" placeholder="10 digit WhatsApp number" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Order Type</label>
+                <select class="form-select" id="orderType" required>
+                  <option value="" selected disabled>Select Order Type</option>
+                  <option value="Delivery">Food Delivery</option>
+                  <option value="Dine-In">Dine-In</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Payment Mode</label>
+                <select class="form-select" id="paymentMode" required onchange="togglePaymentScreenshotField()">
+                  <option value="Online">Online / UPI</option>
+                  <option value="Cash">Cash</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Minimum ETA</label>
+                <input type="text" class="form-control" id="etaInput" value="30 mins" readonly>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Special Instructions</label>
+                <textarea class="form-control" id="specialNote" rows="4" placeholder="Less spicy / no onion / extra roti etc."></textarea>
+              </div>
+
+              <div class="col-12 mt-3">
+                <div class="payment-box">
+                  <div class="row g-3 align-items-center">
+                    <div class="col-md-8">
+                      <h5 class="fw-bold mb-2">Payment Section</h5>
+                      <p class="text-muted mb-2">
+                        Pay using <strong>UPI / Online</strong> or choose <strong>Cash</strong> at the time of delivery or dine-in.
+                      </p>
+                      <div class="upi-pill">UPI ID: 9870281515@okbizaxis</div>
+                      <p class="small text-muted mt-2 mb-1">Payment Number: <strong>+91 9870281515</strong></p>
+                      <p class="small text-success fw-semibold mb-0">Cash payment is also available.</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                      <div class="payment-qr-box">
+                        <img src="pay.jpeg" alt="UPI QR Code" class="payment-qr-img">
+                        <p class="qr-text">Scan &amp; Pay</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12" id="paymentScreenshotWrap">
+                <label class="form-label fw-semibold">Payment Screenshot</label>
+                <input type="file" class="form-control" id="paymentScreenshot" accept="image/*">
+                <small class="text-muted">For online payment, upload screenshot and then attach it in WhatsApp before sending.</small>
+              </div>
+
+              <div class="col-12 d-flex flex-wrap gap-3 mt-2">
+                <button type="submit" class="btn btn-main">Send Order to WhatsApp</button>
+                <button type="button" class="btn btn-soft" onclick="clearCart()">Clear Order</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="checkout-section" id="enquiry">
+    <div class="container">
+      <div class="summary-card sparkle-target p-4 mb-4 text-center">
+        <h3 class="fw-bold mb-2">69 STAR GALAXY APARTMENTS </h3>
+        <p class="mb-0 text-muted">
+          Address: C-56, Sector 69, khushal Chowk, 122101
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+          <div class="form-card sparkle-target">
+            <h2>Room Enquiry</h2>
+            <p class="text-muted">Looking for a room? Send your requirement directly on WhatsApp.</p>
+
+            <form id="enquiryForm" class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Full Name</label>
+                <input type="text" class="form-control" id="enquiryName" placeholder="Enter your name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">WhatsApp Number</label>
+                <input type="tel" class="form-control" id="enquiryWhatsapp" placeholder="Enter WhatsApp number" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Requirement Type</label>
+                <select class="form-select" id="requirementType" required>
+                  <option value="PG">PG</option>
+                  <option value="1 RK">1 RK</option>
+                  <option value="1 BHK">1 BHK</option>
+                  <option value="2 BHK">2 BHK</option>
+                  <option value="3 BHK">3 BHK</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Food Preference</label>
+                <select class="form-select" id="foodPreference" required>
+                  <option value="With Food">With Food</option>
+                  <option value="Without Food">Without Food</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Preferred Move-in</label>
+                <input type="date" class="form-control" id="moveInDate">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Budget</label>
+                <input type="text" class="form-control" id="budgetRange" placeholder="Example: 8000-12000">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Extra Requirement</label>
+                <textarea class="form-control" id="enquiryNote" rows="4" placeholder="Sharing / private room / furnished / parking / family etc."></textarea>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-3 mt-2">
+                <button type="submit" class="btn btn-main">Send Room Enquiry on WhatsApp</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="summary-card sparkle-target h-100">
+            <h4>Available Enquiry Options</h4>
+            <div class="order-item"><div class="fw-semibold">PG</div><div class="small text-muted">With food / without food</div></div>
+            <div class="order-item"><div class="fw-semibold">1 RK</div><div class="small text-muted">Compact independent unit</div></div>
+            <div class="order-item"><div class="fw-semibold">1 BHK</div><div class="small text-muted">Single bedroom apartment</div></div>
+            <div class="order-item"><div class="fw-semibold">2 BHK</div><div class="small text-muted">Family or sharing</div></div>
+            <div class="order-item"><div class="fw-semibold">3 BHK</div><div class="small text-muted">Spacious option</div></div>
+            <div class="alert alert-success mt-3 mb-0">
+              WhatsApp for orders & enquiries:
+              <strong>+91 9650009462</strong>,
+              <strong>+91 9540757074</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-download-sheet" id="menuDownloadSheet">
+    <div class="menu-download-content">
+      <div class="d-flex justify-content-between align-items-start gap-3 mb-4 no-print flex-wrap" style="position:relative; z-index:2;">
+        <div>
+          <h2 class="mb-1">Roots &amp; Recipes</h2>
+          <p class="text-muted mb-0">Downloadable food menu</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-main" onclick="window.print()">Save as PDF</button>
+          <button class="btn btn-soft" onclick="closeMenuDownloadSheet()">Close</button>
+        </div>
+      </div>
+
+      <div class="download-menu-header">
+        <div class="download-brand-wrap">
+          <img src="logo.png.jpeg" alt="Roots & Recipes Logo" class="download-brand-logo">
+          <div class="download-brand-text">
+            <h2>Roots &amp; Recipes</h2>
+            <p>Premium Food Menu • Fresh Taste • Elegant Experience</p>
+            <div class="download-highlight-wrap">
+              <span class="download-highlight">🍽 Fresh Daily Meals</span>
+              <span class="download-highlight">🚚 Fast Delivery</span>
+              <span class="download-highlight">🏠 Cozy Dine-In</span>
+              <span class="download-highlight">💳 UPI & Cash</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-download-title-box">
+        <h3>Explore Our Full Menu</h3>
+        <p>Carefully prepared dishes with premium presentation and homely taste.</p>
+      </div>
+
+      <div class="row g-4" id="downloadMenuContainer" style="position:relative; z-index:1;"></div>
+    </div>
+  </div>
+
+  <div id="printMenuWrapper" class="print-menu-wrapper">
+    <div class="print-menu-content">
+      <div style="border:3px solid #d9bf5a; border-radius:24px; padding:24px; background:linear-gradient(135deg,#fffaf0,#fffdf8,#f7f1dd);">
+        <div class="text-center mb-4">
+          <img src="logo.png.jpeg" alt="Roots & Recipes Logo" style="width:130px; height:130px; object-fit:cover; border-radius:22px; padding:8px; background:#fff; border:2px solid rgba(184,134,43,0.2); margin-bottom:14px;">
+          <h2 style="font-family:'Cormorant Garamond',serif; color:#b8862b; font-size:2.6rem; margin-bottom:6px;">Roots &amp; Recipes</h2>
+          <p style="margin-bottom:10px; color:#7a7467;">Premium Food Menu</p>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:8px;">
+            <span style="padding:7px 12px; border-radius:999px; background:#fff; border:1px solid rgba(184,134,43,0.15); color:#b8862b; font-weight:700;">Fresh Meals</span>
+            <span style="padding:7px 12px; border-radius:999px; background:#fff; border:1px solid rgba(184,134,43,0.15); color:#b8862b; font-weight:700;">Room Delivery</span>
+            <span style="padding:7px 12px; border-radius:999px; background:#fff; border:1px solid rgba(184,134,43,0.15); color:#b8862b; font-weight:700;">Dine-In</span>
+            <span style="padding:7px 12px; border-radius:999px; background:#fff; border:1px solid rgba(184,134,43,0.15); color:#b8862b; font-weight:700;">UPI & Cash</span>
+          </div>
+        </div>
+        <div class="row g-4" id="printMenuContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-menu-toggle">
+    <button class="floating-menu-main-btn" type="button" onclick="toggleFloatingMenuPanel()">☰</button>
+
+    <div class="floating-menu-panel" id="floatingMenuPanel">
+      <button class="floating-filter-btn active" data-category="all" onclick="applyFloatingFilter('all')">All Menu</button>
+      <button class="floating-filter-btn" data-category="thali" onclick="applyFloatingFilter('thali')">Thali</button>
+      <button class="floating-filter-btn" data-category="snacks" onclick="applyFloatingFilter('snacks')">Snacks</button>
+      <button class="floating-filter-btn" data-category="main-course" onclick="applyFloatingFilter('main-course')">Main Course</button>
+      <button class="floating-filter-btn" data-category="bread-rice" onclick="applyFloatingFilter('bread-rice')">Bread &amp; Rice</button>
+      <button class="floating-filter-btn" data-category="beverages" onclick="applyFloatingFilter('beverages')">Beverages</button>
+      <button class="floating-filter-btn" data-category="chicken" onclick="applyFloatingFilter('chicken')">Non Veg</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold">Roots &amp; Recipes</p>
+      <p class="mb-1 fw-semibold">Designed by Yash Agrawal</p>
+      <p class="mb-0 small text-muted">© 2026 Roots &amp; Recipes. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div class="floating-cart-icon" id="floatingCartIcon" onclick="goToCheckout()">
+    <span class="cart-icon">🛒</span>
+    <span class="cart-count" id="floatingCartCount">0</span>
+  </div>
+
+  <div class="modal fade" id="whatsappChoiceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:20px; overflow:hidden;">
+        <div class="modal-header">
+          <h5 class="modal-title">Choose WhatsApp Number</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted mb-3" id="whatsappChoiceText">Select where to send this message.</p>
+          <div class="d-grid gap-3" id="whatsappChoiceButtons"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwiVjD5JuBSSNNrrapd62CtgwRqQiM2GuahtSYOL_xf8yMwJdegJGNu4R5RacWKQqGECA/exec';
+
+  const orderWhatsappNumbers = ['919310805191'];
+  const enquiryWhatsappNumbers = ['919650009462', '919540757074'];
+  const cookNumber = '919310805191';
+  const MIN_DELIVERY_ORDER = 50;
+  const THALI_PACKING_CHARGE = 10;
+  const ORDER_START_HOUR = 11;
+  const ORDER_END_HOUR = 22;
+
+const menuItems = [
+  {id:'thali',name:'Special Thali',price:150,category:'thali',type:'veg',image:'thali.jpg',description:'4 Roti, Paneer Sabji, Dal, Raita, Rice, Sweets, Salad and Pickle. ₹10 packing mandatory.'},
+
+  {id:'veg-manchurian',name:'Veg Manchurian',price:150,category:'snacks',type:'veg',image:'https://tse4.mm.bing.net/th/id/OIP.sPA0_0sQ4m_MLWVxzQ1rPgHaE7?w=800&h=533&rs=1&pid=ImgDetMain&o=7&rm=3',description:'Fried veg balls in sauce.'},
+  {id:'chilli-gobhi',name:'Chilli Gobhi',price:150,category:'snacks',type:'veg',image:'https://tse3.mm.bing.net/th/id/OIP.NStB_USdcZpBzL2jgVLsKwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Spicy crispy chilli gobhi.'},
+  {id:'chilli-crispy-corn',name:'Chilli Crispy Corn',price:150,category:'snacks',type:'veg',image:'https://i.pinimg.com/736x/74/5e/5e/745e5e9f5231e284cc4770dcd52f81de.jpg',description:'Chilli crispy corn.'},
+  {id:'chilli-paneer',name:'Chilli Paneer (Dry)',price:160,category:'snacks',type:'veg',image:'https://wallpapercave.com/wp/wp11413533.jpg',description:'Spicy paneer starter.'},
+  {id:'spring-roll',name:'Spring Roll (6 pcs)',price:120,category:'snacks',type:'veg',image:'https://images.indianexpress.com/2016/06/recipies_480_thinkstock.jpg',description:'Crispy spring rolls.'},
+  {id:'veg-momos',name:'Veg Momos (8 pcs)',price:100,category:'snacks',type:'veg',image:'https://wallpapercave.com/wp/wp10053469.jpg',description:'Steamed veg momos.'},
+  {id:'kurkure-veg-momos',name:'Kurkure Veg Momos',price:120,category:'snacks',type:'veg',image:'https://b.zmtcdn.com/data/pictures/1/20243811/9cbec4a596a6c137c95d851e896b2755.jpg',description:'Crispy kurkure veg momos.'},
+  {id:'paneer-momos',name:'Paneer Momos (8 pcs)',price:120,category:'snacks',type:'veg',image:'https://rotigo.in/wp-content/uploads/2025/02/paneer-momos-1.jpg',description:'Paneer momos.'},
+  {id:'kurkure-paneer-momos',name:'Kurkure Paneer Momos',price:140,category:'snacks',type:'veg',image:'https://rotigo.in/wp-content/uploads/2025/02/1690110734478_SKU-0194_0.jpg',description:'Crispy kurkure paneer momos.'},
+  {id:'chilli-potato',name:'Chilli Potato',price:120,category:'snacks',type:'veg',image:'https://wallpaperaccess.com/full/13502513.jpg',description:'Spicy crispy potato.'},
+  {id:'honey-chilli-potato',name:'Honey Chilli Potato',price:150,category:'snacks',type:'veg',image:'https://recipes.timesofindia.com/photo/52532656.cms',description:'Sweet spicy potato.'},
+  {id:'veg-sandwich',name:'Veg Sandwich',price:50,category:'snacks',type:'veg',image:'https://rare-gallery.com/uploads/posts/853967-Sandwich-Fast-food-Bread-Olive-Vegetables-Cutting.jpg',description:'Fresh veg sandwich.'},
+  {id:'grilled-aloo-sandwich',name:'Grilled Aloo Sandwich',price:60,category:'snacks',type:'veg',image:'https://img.freepik.com/premium-photo/veg-grilled-sandwich-served-with-ketchup-isolated-rustic-wooden-background-selective-focus_726363-1356.jpg',description:'Grilled aloo sandwich.'},
+  {id:'paneer-sandwich',name:'Grilled Paneer Sandwich',price:80,category:'snacks',type:'veg',image:'https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/veg-grilled-sandwich-recipe-500x500.jpg',description:'Paneer grilled sandwich.'},
+  {id:'french-fries',name:'French Fries',price:80,category:'snacks',type:'veg',image:'https://images6.alphacoders.com/108/thumb-1920-1080178.jpg',description:'Crispy fries.'},
+  {id:'peri-fries',name:'Peri-Peri Fries',price:100,category:'snacks',type:'veg',image:'https://static.vecteezy.com/system/resources/previews/024/748/761/non_2x/grilled-meat-and-french-fries-a-classic-american-lunch-bar-generated-by-ai-free-photo.jpg',description:'Peri peri fries.'},
+  {id:'veg-burger',name:'Veg Burger',price:50,category:'snacks',type:'veg',image:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop',description:'Loaded veg burger.'},
+  {id:'chicken-burger',name:'Chicken Burger',price:90,category:'chicken',type:'non-veg',image:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop',description:'Loaded chicken burger.'},
+  {id:'red-sauce-pasta',name:'Red Sauce Pasta',price:100,category:'snacks',type:'veg',image:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200&auto=format&fit=crop',description:'Classic red sauce pasta.'},
+  {id:'white-sauce-pasta',name:'White Sauce Pasta',price:150,category:'snacks',type:'veg',image:'https://cookingwithcasey.com/assets/images/1742358496409-ajvfa0wd.webp',description:'Creamy white sauce pasta.'},
+  {id:'veg-macaroni',name:'Veg Macaroni',price:100,category:'snacks',type:'veg',image:'https://i.ytimg.com/vi/VNs_AXNG1ik/maxresdefault.jpg',description:'Veg macaroni.'},
+  {id:'poha',name:'Poha',price:70,category:'snacks',type:'veg',image:'https://img.freepik.com/premium-photo/4k-high-resolution-image-poha-black-bowl-realistic-stock-photo-image_555090-49284.jpg',description:'Light and tasty poha.'},
+  {id:'veg-roll',name:'Veg Roll',price:100,category:'snacks',type:'veg',image:'https://img.freepik.com/premium-photo/indian-veg-spring-roll-wrap-also-known-as-franky-chapati-roll_466689-96649.jpg?w=900',description:'Stuffed veg roll.'},
+  {id:'paneer-cheese-roll',name:'Paneer Cheese Roll',price:150,category:'snacks',type:'veg',image:'https://c.ndtvimg.com/2023-06/go1bac7g_paneer-roll_625x300_27_June_23.jpg',description:'Paneer and cheese loaded roll.'},
+  {id:'paneer-kathi-roll',name:'Paneer Kathi Roll',price:150,category:'snacks',type:'veg',image:'https://thumbs.dreamstime.com/b/selective-focus-indian-food-paneer-roll-kathi-ai-generative-design-background-instagram-facebook-wall-painting-wallpaper-323520749.jpg?w=992',description:'Paneer kathi roll.'},
+  {id:'corn-cheese',name:'Corn & Cheese',price:150,category:'snacks',type:'veg',image:'https://theblondcook.com/wp-content/uploads/2018/10/easy-creamed-corn-4-500x500.jpg',description:'Creamy corn and cheese snack.'},
+
+  {id:'aloo-matar',name:'Aloo Matar',category:'main-course',type:'veg',image:'https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Punjabi-Aloo-Matar-Recipe.jpg',description:'Aloo matar curry.',variants:[{label:'Half',price:70},{label:'Full',price:120}]},
+  {id:'chana-masala',name:'Chana Masala',category:'main-course',type:'veg',image:'https://img.freepik.com/premium-photo/chana-masala-photo-with-touch-spice_1036998-305050.jpg',description:'Classic chana curry.',variants:[{label:'Half',price:70},{label:'Full',price:120}]},
+  {id:'dal-tadka',name:'Dal Tadka',category:'main-course',type:'veg',image:'https://static.vecteezy.com/system/resources/previews/038/947/178/non_2x/ai-generated-dal-tadka-is-a-popular-indian-dish-where-cooked-spiced-lentils-are-finished-with-a-tempering-made-of-ghee-or-oil-and-spices-photo.jpg',description:'Tadka dal.',variants:[{label:'Half',price:70},{label:'Full',price:120}]},
+  {id:'aloo-jeera',name:'Aloo Jeera',category:'main-course',type:'veg',image:'https://2.bp.blogspot.com/-wonKVzMF8lM/VtYdt7V12sI/AAAAAAAAUuo/li4gWvl4zBM/s1600/Aloo-Jeera_finalforweb1.jpg',description:'Jeera potatoes.',variants:[{label:'Half',price:70},{label:'Full',price:120}]},
+  {id:'aloo-gobhi',name:'Aloo Gobhi',category:'main-course',type:'veg',image:'https://tse4.mm.bing.net/th/id/OIP.zoeJP2Q4Mp3y66jpOWWdEgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Classic aloo gobhi curry.',variants:[{label:'Half',price:70},{label:'Full',price:120}]},
+  {id:'mix-veg',name:'Mix Veg',category:'main-course',type:'veg',image:'https://food.annapurnaderoyal.com/wp-content/uploads/2021/07/Mixed-Veg-Curry1.jpg',description:'Mixed vegetables.',variants:[{label:'Half',price:90},{label:'Full',price:150}]},
+  {id:'paneer-bhurji',name:'Paneer Bhurji',category:'main-course',type:'veg',image:'https://media.istockphoto.com/id/1820486089/photo/paneer-bhurji.jpg?s=612x612&w=0&k=20&c=8rcJeVTEJBw_gU6UN60qaDhknd4Z9jGw-x32cwk1vr8=',description:'Paneer bhurji masala.',variants:[{label:'Half',price:140},{label:'Full',price:240}]},
+  {id:'kadhai-paneer',name:'Kadhai Paneer',category:'main-course',type:'veg',image:'https://1.bp.blogspot.com/_GlkYxavu-Ts/StVnaw3GCJI/AAAAAAAAARM/2b3PenJbX7g/s400/kadhai-paneer1.JPG',description:'Kadhai paneer gravy.',variants:[{label:'Half',price:140},{label:'Full',price:240}]},
+  {id:'paneer-mix-veg',name:'Paneer Mix Veg',category:'main-course',type:'veg',image:'https://food.annapurnaderoyal.com/wp-content/uploads/2021/07/Mixed-Veg-Curry1.jpg',description:'Paneer mix veg.',variants:[{label:'Half',price:140},{label:'Full',price:240}]},
+  {id:'shahi-paneer',name:'Shahi Paneer',category:'main-course',type:'veg',image:'https://recipesblob.oetker.in/assets/6c0ac2f3ce204d3d9bb1df9709fc06c9/1272x764/shahi-paneer.jpg',description:'Rich paneer curry.',variants:[{label:'Half',price:140},{label:'Full',price:240}]},
+  {id:'paneer-butter-masala',name:'Paneer Butter Masala',category:'main-course',type:'veg',image:'https://img.freepik.com/premium-photo/delicious-paneer-butter-masala-photography_928503-848.jpg',description:'Butter paneer curry.',variants:[{label:'Half',price:140},{label:'Full',price:240}]},
+  {id:'matar-paneer',name:'Matar Paneer',category:'main-course',type:'veg',image:'https://thumbs.dreamstime.com/b/savoring-delicious-matar-paneer-fresh-peas-cubes-rich-gravy-delight-plate-featuring-soft-vibrant-green-immersed-370203039.jpg?w=992',description:'Paneer and matar curry.',variants:[{label:'Half',price:140},{label:'Full',price:240}]},
+  {id:'paneer-lababdar',name:'Paneer Lababdar',category:'main-course',type:'veg',image:'https://tse3.mm.bing.net/th/id/OIP.gewHMZbjoOCtJwpIlihimwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Rich paneer lababdar gravy.',variants:[{label:'Half',price:140},{label:'Full',price:240}]},
+
+  {id:'plain-paratha',name:'Plain Paratha',price:40,category:'bread-rice',type:'veg',image:'https://img.freepik.com/premium-photo/triangle-shape-plain-paratha-parantha-is-yummy-indian-flat-bread-made-whole-wheat-flour-served-plate-selective-focus_466689-2962.jpg',description:'Plain paratha.'},
+  {id:'lachha-paratha',name:'Lachha Paratha',price:50,category:'bread-rice',type:'veg',image:'https://i.ytimg.com/vi/pmA2-YtUMz4/maxresdefault.jpg',description:'Layered paratha.'},
+  {id:'aloo-paratha',name:'Aloo Paratha',price:60,category:'bread-rice',type:'veg',image:'https://wallpaperaccess.com/full/9466589.jpg',description:'Stuffed aloo paratha.'},
+  {id:'aloo-pyaz-paratha',name:'Aloo Pyaz Paratha',price:70,category:'bread-rice',type:'veg',image:'https://tse3.mm.bing.net/th/id/OIP.uJk6BNDHqHljUehn7zqLGQHaEK?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3',description:'Stuffed aloo pyaz paratha.'},
+  {id:'paneer-paratha',name:'Paneer Paratha',price:90,category:'bread-rice',type:'veg',image:'https://tse1.mm.bing.net/th/id/OIP.hIrsd6QLnB4qArX1Kg-o5gHaE8?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Stuffed paneer paratha.'},
+  {id:'paneer-pyaz-paratha',name:'Paneer Pyaz Paratha',price:80,category:'bread-rice',type:'veg',image:'https://vegecravings.com/wp-content/uploads/2022/03/Paneer-Paratha-Recipe-Step-By-Step-Instructions-scaled.jpg',description:'Paneer pyaz paratha.'},
+  {id:'mix-paratha',name:'Mix Paratha',price:90,category:'bread-rice',type:'veg',image:'https://t3.ftcdn.net/jpg/09/45/46/72/360_F_945467264_13rCx2nGR9wb9wrVt2g2FEFB4tE4b8sW.jpg',description:'Mix paratha.'},
+  {id:'gobhi-paratha',name:'Gobhi Paratha',price:70,category:'bread-rice',type:'veg',image:'https://tse2.mm.bing.net/th/id/OIP.b5cvsZ7U6LpcIIr2RKzqmAHaE9?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Stuffed gobhi paratha.'},
+  {id:'pyaz-paratha',name:'Pyaz Paratha',price:60,category:'bread-rice',type:'veg',image:'https://t3.ftcdn.net/jpg/09/45/46/72/360_F_945467264_13rCx2nGR9wb9wrVt2g2FEFB4tE4b8sW.jpg',description:'Pyaz paratha.'},
+  {id:'plain-roti',name:'Plain Roti',price:10,category:'bread-rice',type:'veg',image:'https://img.freepik.com/premium-photo/wheat-roti-hd-8k-wallpaper-stock-photographic-image_1064748-508.jpg?w=2000',description:'Fresh roti.'},
+  {id:'butter-roti',name:'Butter Roti',price:12,category:'bread-rice',type:'veg',image:'https://tse4.mm.bing.net/th/id/OIP.TF9hCF6o2rTZlTp1pUvCywHaFj?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3',description:'Butter roti.'},
+  {id:'fried-rice',name:'Fried Rice',price:100,category:'bread-rice',type:'veg',image:'https://wallpaperbat.com/img/12458126-mixed-fried-rice-recipe-how-to-make-a.jpg',description:'Veg fried rice.'},
+  {id:'paneer-fried-rice',name:'Paneer Fried Rice',price:130,category:'bread-rice',type:'veg',image:'https://www.flavouroffood.com/wp-content/uploads/2021/02/Paneer-Fried-Rice-4.jpg',description:'Paneer fried rice.'},
+  {id:'plain-rice',name:'Plain Rice',price:70,category:'bread-rice',type:'veg',image:'https://tse3.mm.bing.net/th/id/OIP.UIWqlls5ZeZbVV8t0U8FjwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Steamed rice.'},
+  {id:'jeera-rice',name:'Jeera Rice',price:80,category:'bread-rice',type:'veg',image:'https://c8.alamy.com/comp/2H5RFYE/vegetarian-indian-jeera-rice-with-cumin-and-other-spices-close-up-in-the-bowl-on-the-table-horizontal-2H5RFYE.jpg',description:'Cumin rice.'},
+  {id:'veg-biryani',name:'Veg Biryani',price:150,category:'bread-rice',type:'veg',image:'https://img.freepik.com/premium-photo/view-tasty-yummy-delicious-indian-biryani-4k-hd-photo_1193781-10185.jpg',description:'Veg biryani.'},
+
+  {id:'chai',name:'Aadrak Chai',price:20,category:'beverages',type:'veg',image:'https://tse1.explicit.bing.net/th/id/OIP.oqX6ZnzGjvYBJz2GWyK33AHaE7?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3',description:'Ginger tea.'},
+  {id:'elaichi-chai',name:'Aadrak Elaichi Chai',price:30,category:'beverages',type:'veg',image:'https://swachhtea.com/cdn/shop/files/1_13f36ba5-a4bd-47bd-b588-484f0ac3cbbf_1000x.jpg?v=1719233375',description:'Ginger elaichi tea.'},
+  {id:'hot-milk',name:'Hot Milk',price:40,category:'beverages',type:'veg',image:'https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=1200&auto=format&fit=crop',description:'Fresh hot milk.'},
+  {id:'coffee',name:'Hot Coffee',price:40,category:'beverages',type:'veg',image:'https://th.bing.com/th?q=Coffee%20Cup%20Background%20Wallpaper&pid=ImgDet&w=150&h=150&c=1&p=1&rs=1&t=1&dpr=1.3&mkt=en-in&adlt=demote&o=7&rm=3',description:'Hot coffee.'},
+  {id:'black-coffee',name:'Black Coffee',price:30,category:'beverages',type:'veg',image:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop',description:'Strong black coffee.'},
+  {id:'hot-chocolate',name:'Hot Chocolate',price:90,category:'beverages',type:'veg',image:'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?q=80&w=1200&auto=format&fit=crop',description:'Hot chocolate.'},
+  {id:'cold-coffee',name:'Classic Cold Coffee',price:70,category:'beverages',type:'veg',image:'https://tse2.mm.bing.net/th/id/OIP.2P4fqrajqy8-4iqhlVbR4AHaE7?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Classic cold coffee.'},
+  {id:'banana-shake',name:'Banana Shake',price:80,category:'beverages',type:'veg',image:'https://www.aboutamom.com/wp-content/uploads/2024/08/Banana-Milkshake-A_AAM_Banana_Milkshake_Recipe_Future_2.jpg.jpg',description:'Banana shake.'},
+  {id:'oreo-shake',name:'Oreo Shake',price:80,category:'beverages',type:'veg',image:'https://tse3.mm.bing.net/th/id/OIP.YmUkCL3jdnB0PdkEvhHU7AHaEO?pid=ImgDet&w=184&h=105&c=7&dpr=1.3&o=7&rm=3',description:'Oreo shake.'},
+  {id:'kitkat-crunch-shake',name:'KitKat Crunch Shake',price:80,category:'beverages',type:'veg',image:'https://tse3.mm.bing.net/th/id/OIP.YmUkCL3jdnB0PdkEvhHU7AHaEO?pid=ImgDet&w=184&h=105&c=7&dpr=1.3&o=7&rm=3',description:'KitKat crunch shake.'},
+  {id:'cream-chocolate-shake',name:'Cream Chocolate Shake',price:100,category:'beverages',type:'veg',image:'https://tse3.mm.bing.net/th/id/OIP.YmUkCL3jdnB0PdkEvhHU7AHaEO?pid=ImgDet&w=184&h=105&c=7&dpr=1.3&o=7&rm=3',description:'Cream chocolate shake.'},
+  {id:'ice-cream-latte',name:'Ice-Cream Latte',price:100,category:'beverages',type:'veg',image:'https://tse2.mm.bing.net/th/id/OIP.2P4fqrajqy8-4iqhlVbR4AHaE7?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Ice-cream latte.'},
+  {id:'lemonade',name:'Lemonade',price:40,category:'beverages',type:'veg',image:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=1200&auto=format&fit=crop',description:'Refreshing lemonade.'},
+  {id:'mojito',name:'Mojito',price:60,category:'beverages',type:'veg',image:'https://tse4.mm.bing.net/th/id/OIP.f_z13A_8JEZ8yLqLvUYzkwHaEu?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3',description:'Refreshing mojito.'},
+  {id:'salted-lassi',name:'Salted Lassi',price:50,category:'beverages',type:'veg',image:'https://wallpaperaccess.com/full/18669887.jpg',description:'Salted lassi.'},
+  {id:'sweet-lassi',name:'Sweet Lassi',price:50,category:'beverages',type:'veg',image:'https://i.pinimg.com/originals/fa/ee/5b/faee5b82b78a9e3cd65bdff3edc3f95a.jpg',description:'Sweet lassi.'},
+  {id:'mix-raita',name:'Mix Raita',price:70,category:'beverages',type:'veg',image:'https://wallpapercave.com/wp/wp12264876.jpg',description:'Mixed raita.'},
+  {id:'boondi-raita',name:'Boondi Raita',price:70,category:'beverages',type:'veg',image:'https://www.eatclub.de/wp-content/uploads/2025/11/ec-boondi-raita.jpg',description:'Boondi raita.'},
+
+  {id:'khichadi',name:'Khichadi',price:120,category:'main-course',type:'veg',image:'https://www.funfoodfrolic.com/wp-content/uploads/2021/05/Dalia-Khichdi-Blog-Thumbnail.jpg',description:'Simple khichadi.'},
+  {id:'vegetable-khichadi',name:'Vegetable Khichadi',price:150,category:'main-course',type:'veg',image:'https://tandoor.com.sg/wp-content/uploads/2025/06/indian-vegetable-khichdi-recipe-1750072625.jpg',description:'Vegetable khichadi.'},
+
+  {id:'plain-maggie',name:'Plain Maggie',price:50,category:'snacks',type:'veg',image:'https://theovenchef.com/wp-content/uploads/2023/12/plain-maggie-1.png',description:'Simple maggie.'},
+  {id:'vegetable-maggie',name:'Vegetable Maggie',price:60,category:'snacks',type:'veg',image:'https://i.ytimg.com/vi/T09CbMLq6Wo/maxresdefault.jpg',description:'Vegetable maggie.'},
+  {id:'cheese-maggie',name:'Cheese Maggie',price:60,category:'snacks',type:'veg',image:'https://i.ytimg.com/vi/QqRy4cJywh4/maxresdefault.jpg',description:'Cheese maggie.'},
+  {id:'veg-chowmein',name:'Veg Chowmein',price:100,category:'snacks',type:'veg',image:'https://i2.wp.com/www.vegrecipesofindia.com/wp-content/uploads/2021/09/chow-mein.jpg',description:'Veg chowmein.'},
+  {id:'paneer-chowmein',name:'Paneer Chowmein',price:150,category:'snacks',type:'veg',image:'https://sinfullyspicy.com/wp-content/uploads/2022/02/1.jpg',description:'Paneer chowmein.'},
+
+  {id:'boiled-egg',name:'Boiled Egg (2 pcs)',price:25,category:'chicken',type:'non-veg',image:'https://media.istockphoto.com/id/956940158/photo/hard-boiled-eggs.jpg?s=612x612&w=0&k=20&c=106pEBT8ddfH3n_xweh8-tsrwSV6gREqn5QUCM_-onE=',description:'Boiled egg two pieces.'},
+  {id:'egg-bhurji',name:'Egg Bhurji',price:150,category:'chicken',type:'non-veg',image:'https://media.istockphoto.com/id/1305516603/photo/egg-bhurji.jpg?s=612x612&w=0&k=20&c=L6f76imq85K2v8iPtvTP5SiM6M7k17Xl6gfDYTJFU28=',description:'Masala egg bhurji.'},
+  {id:'vegetable-omelette',name:'Vegetable Omelette',price:50,category:'chicken',type:'non-veg',image:'https://images.unsplash.com/photo-1510693206972-df098062cb71?q=80&w=1200&auto=format&fit=crop',description:'Omelette with vegetables.'},
+  {id:'bread-omelette',name:'Bread Omelette',price:60,category:'chicken',type:'non-veg',image:'https://tse1.mm.bing.net/th/id/OIP.a8x5MgnG3JftCFemeU8OuwHaDG?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Bread omelette.'},
+  {id:'cheese-omelette',name:'Cheese Omelette',price:70,category:'chicken',type:'non-veg',image:'https://images.unsplash.com/photo-1510693206972-df098062cb71?q=80&w=1200&auto=format&fit=crop',description:'Cheese omelette.'},
+  {id:'half-fried-omelette',name:'Half Fried Omelette',price:50,category:'chicken',type:'non-veg',image:'https://tse2.mm.bing.net/th/id/OIP.lyCWnRECeXJGgqqTwHfkGAHaEo?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3',description:'Half fried omelette.'},
+
+  {id:'chilli-chicken',name:'Chilli Chicken',category:'chicken',type:'non-veg',image:'https://t3.ftcdn.net/jpg/09/43/87/72/360_F_943877268_Q6tjM8uPJWhOaiWqqd8BZj2GSIdYt785.jpg',description:'Spicy chilli chicken.',variants:[{label:'Half',price:200},{label:'Full',price:350}]},
+  {id:'bunton-garlic-chicken',name:'Bunton Garlic Chicken',category:'chicken',type:'non-veg',image:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=1200&auto=format&fit=crop',description:'Garlic chicken.',variants:[{label:'Half',price:200},{label:'Full',price:350}]},
+  {id:'chicken-finger',name:'Chicken Finger',category:'chicken',type:'non-veg',image:'https://static.vecteezy.com/system/resources/thumbnails/041/899/364/small_2x/ai-generated-irresistible-and-greasy-chicken-fingers-generative-ai-photo.jpeg',description:'Chicken finger.',variants:[{label:'Half',price:200},{label:'Full',price:350}]},
+  {id:'chicken-nuggets',name:'Chicken Nuggets',category:'chicken',type:'non-veg',image:'https://t4.ftcdn.net/jpg/01/58/36/13/360_F_158361356_PsgqLvsirkpM5n9hqCn48rexuB2UWsul.jpg',description:'Chicken nuggets.',variants:[{label:'Half',price:200},{label:'Full',price:350}]},
+  {id:'chicken-soup',name:'Chicken Soup',price:90,category:'chicken',type:'non-veg',image:'https://images.pexels.com/photos/10338449/pexels-photo-10338449.jpeg?cs=srgb&dl=pexels-istvanpszabo-10338449.jpg&fm=jpg',description:'Hot chicken soup.'},
+  {id:'chicken-fried-rice',name:'Chicken Fried Rice',price:170,category:'chicken',type:'non-veg',image:'https://tse3.mm.bing.net/th/id/OIP.ld7xjlxTzt-5R40Y9F-obwHaE8?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3',description:'Chicken fried rice.'},
+  {id:'egg-fried-rice',name:'Egg Fried Rice',price:120,category:'chicken',type:'non-veg',image:'https://wallpaperbat.com/img/12458126-mixed-fried-rice-recipe-how-to-make-a.jpg',description:'Egg fried rice.'},
+  {id:'kadhai-chicken',name:'Kadhai Chicken',category:'chicken',type:'non-veg',image:'https://tse3.mm.bing.net/th/id/OIP.5iXfn6XIGmIKSoodDFSNdgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3',description:'Kadhai chicken.',variants:[{label:'Half',price:300},{label:'Full',price:500}]},
+  {id:'chicken-curry',name:'Chicken Curry',category:'chicken',type:'non-veg',image:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=1200&auto=format&fit=crop',description:'Chicken curry.',variants:[{label:'Half',price:300},{label:'Full',price:500}]},
+  {id:'chicken-butter-masala',name:'Chicken Butter Masala',category:'chicken',type:'non-veg',image:'https://www.licious.in/blog/wp-content/uploads/2020/10/butter-chicken-.jpg',description:'Chicken butter masala.',variants:[{label:'Half',price:300},{label:'Full',price:500}]},
+  {id:'chicken-masala',name:'Chicken Masala',category:'chicken',type:'non-veg',image:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=1200&auto=format&fit=crop',description:'Chicken masala.',variants:[{label:'Half',price:300},{label:'Full',price:500}]},
+  {id:'egg-curry',name:'Egg Curry',price:150,category:'chicken',type:'non-veg',image:'https://images.services.kitchenstories.io/vmRyyK5xOTfkP0Jatqunl2h-11w=/1200x0/filters:quality(80)/images.kitchenstories.io/wagtailOriginalImages/R2899-photo-final-3x4.jpg',description:'Egg curry.'},
+  {id:'chicken-biryani',name:'Chicken Biryani',price:220,category:'chicken',type:'non-veg',image:'https://img.freepik.com/premium-photo/view-tasty-yummy-delicious-indian-biryani-4k-hd-photo_1193781-10185.jpg',description:'Chicken biryani.'},
+  {id:'chicken-chowmein',name:'Chicken Chowmein',price:150,category:'chicken',type:'non-veg',image:'https://natashaskitchen.com/wp-content/uploads/2020/03/Chicken-Chow-Mein-4-1024x1536.jpg',description:'Chicken chowmein.'},
+  {id:'egg-chowmein',name:'Egg Chowmein',price:120,category:'chicken',type:'non-veg',image:'https://product-assets.faasos.io/production/product/image_1662389020944_Egg_Chowmein.jpg',description:'Egg chowmein.'},
+  {id:'chicken-maggie',name:'Chicken Maggie',price:90,category:'chicken',type:'non-veg',image:'https://cdn.beyondthebayoublog.com/wp-content/uploads/2025/06/Authentic-Chicken-Maggi-1200x904.png',description:'Chicken maggie.'},
+  {id:'egg-maggie',name:'Egg Maggie',price:70,category:'chicken',type:'non-veg',image:'https://images.slurrp.com/prod/articles/x4y40hvvf8r.webp?impolicy=slurrp-20210601&width=1200&height=900&q=75',description:'Egg maggie.'}
+];
+
+  const cart = {};
+  const selectedVariants = {};
+  let currentFilter = 'all';
+  let whatsappChoiceModal = null;
+
+  function formatCurrency(value){
+    return `₹${value}`;
+  }
+
+  function getCategoryLabel(category){
+    const map = {
+      'thali':'Thali',
+      'snacks':'Snacks',
+      'main-course':'Main Course',
+      'bread-rice':'Bread & Rice',
+      'beverages':'Beverages',
+      'chicken':'Non Veg'
+    };
+    return map[category] || category;
+  }
+
+  function getFoodTypeBadge(type){
+    if(type === 'non-veg'){
+      return `
+        <span class="food-type-badge non-veg">
+          <span class="food-dot non-veg"></span>
+          Non-Veg
+        </span>
+      `;
+    }
+
+    return `
+      <span class="food-type-badge veg">
+        <span class="food-dot veg"></span>
+        Veg
+      </span>
+    `;
+  }
+
+  function goToCheckout(){
+    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function isOrderingOpen(){
+    const now = new Date();
+    const currentHour = now.getHours();
+    return currentHour >= ORDER_START_HOUR && currentHour < ORDER_END_HOUR;
+  }
+
+  function getOrderWindowText(){
+    return '11:00 AM to 10:00 PM';
+  }
+
+  function updateOrderingAvailability(){
+    const isOpen = isOrderingOpen();
+    const heroBadge = document.getElementById('heroOrderTimeBadge');
+    const orderNote = document.getElementById('orderWindowNote');
+    const checkoutBtn = document.querySelector('#checkoutForm button[type="submit"]');
+
+    if(heroBadge){
+      heroBadge.textContent = isOpen
+        ? `Orders Open: ${getOrderWindowText()}`
+        : `Orders Closed Now • Open Daily ${getOrderWindowText()}`;
+      heroBadge.classList.toggle('closed', !isOpen);
+    }
+
+    if(orderNote){
+      orderNote.textContent = isOpen
+        ? `Orders are live now. You can place orders between ${getOrderWindowText()}.`
+        : `Ordering is closed right now. Please place your order between ${getOrderWindowText()}.`;
+      orderNote.classList.toggle('closed', !isOpen);
+    }
+
+    if(checkoutBtn){
+      checkoutBtn.disabled = !isOpen;
+      checkoutBtn.style.opacity = isOpen ? '1' : '0.7';
+      checkoutBtn.style.cursor = isOpen ? 'pointer' : 'not-allowed';
+    }
+  }
+
+  function toggleFloatingMenuPanel(){
+    const panel = document.getElementById('floatingMenuPanel');
+    if(panel){
+      panel.classList.toggle('show');
+    }
+  }
+
+  function applyFloatingFilter(category){
+    const normalButton = [...document.querySelectorAll('.menu-filter-btn')]
+      .find(btn => btn.textContent.trim().toLowerCase().includes(
+        category === 'all' ? 'all menu' :
+        category === 'thali' ? 'thali' :
+        category === 'snacks' ? 'snacks' :
+        category === 'main-course' ? 'main course' :
+        category === 'bread-rice' ? 'bread & rice' :
+        category === 'beverages' ? 'beverages' : 'non veg'
+      ));
+
+    if(normalButton){
+      filterMenu(category, normalButton);
+    } else {
+      currentFilter = category;
+      renderMenu();
+    }
+
+    document.querySelectorAll('.floating-filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if(btn.dataset.category === category){
+        btn.classList.add('active');
+      }
+    });
+
+    const panel = document.getElementById('floatingMenuPanel');
+    if(panel){
+      panel.classList.remove('show');
+    }
+
+    const menuSection = document.getElementById('menu');
+    if(menuSection){
+      menuSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function filterMenu(category, button){
+    currentFilter = category;
+
+    document.querySelectorAll('.menu-filter-btn').forEach(btn => btn.classList.remove('active'));
+    if(button){
+      button.classList.add('active');
+    }
+
+    document.querySelectorAll('.floating-filter-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.category === category);
+    });
+
+    renderMenu();
+  }
+
+  function getFullVariant(item){
+    if(!item || !item.variants || !item.variants.length) return null;
+    return item.variants.find(v => v.label.toLowerCase() === 'full') || item.variants[item.variants.length - 1];
+  }
+
+  function getItemBasePrice(item){
+    const fullVariant = getFullVariant(item);
+    return fullVariant ? fullVariant.price : (item.price || 0);
+  }
+
+  function getSelectedVariant(itemId){
+    const item = menuItems.find(m => m.id === itemId);
+    if(!item || !item.variants || !item.variants.length) return null;
+
+    const select = document.getElementById(`variant-${itemId}`);
+    if(!select){
+      return getFullVariant(item);
+    }
+
+    const selectedIndex = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+    const selectedOption = select.options[selectedIndex];
+    selectedVariants[itemId] = selectedOption.value;
+
+    return {
+      label: selectedOption.value,
+      price: Number(selectedOption.dataset.price)
+    };
+  }
+
+  function getCartKey(itemId){
+    const variant = getSelectedVariant(itemId);
+    return variant ? `${itemId}__${variant.label}` : itemId;
+  }
+
+  function getCartDisplayName(item, variant){
+    return variant ? `${item.name} (${variant.label})` : item.name;
+  }
+
+  function getVariantPriceText(item){
+    if(item.id === 'thali'){
+      return '₹150 + ₹10 packing';
+    }
+
+    if(item.variants && item.variants.length){
+      return item.variants.map(v => `${v.label}: ₹${v.price}`).join(' / ');
+    }
+
+    return `₹${item.price}`;
+  }
+
+  function getMainMenuPriceText(item){
+    if(item.id === 'thali'){
+      return '₹150 + ₹10 packing';
+    }
+
+    const fullVariant = getFullVariant(item);
+    if(fullVariant){
+      return `₹${fullVariant.price}`;
+    }
+
+    return `₹${item.price}`;
+  }
+
+  function updateVariantPrice(itemId){
+    const item = menuItems.find(m => m.id === itemId);
+    if(!item) return;
+
+    const variant = getSelectedVariant(itemId);
+    const priceBadge = document.getElementById(`price-badge-${itemId}`);
+    const qtyBox = document.getElementById(`qty-${itemId}`);
+
+    if(variant){
+      selectedVariants[itemId] = variant.label;
+    }
+
+    if(priceBadge && variant){
+      priceBadge.textContent = `₹${variant.price}`;
+    }
+
+    if(qtyBox){
+      const cartKey = getCartKey(itemId);
+      qtyBox.value = cart[cartKey] ? cart[cartKey].qty : 0;
+    }
+  }
+
+  function increaseQty(itemId){
+    const item = menuItems.find(m => m.id === itemId);
+    if(!item) return;
+
+    const variant = getSelectedVariant(itemId);
+    const cartKey = getCartKey(itemId);
+    const currentQty = cart[cartKey] ? cart[cartKey].qty : 0;
+    const price = variant ? variant.price : item.price;
+
+    cart[cartKey] = {
+      ...item,
+      cartKey,
+      variant: variant ? variant.label : '',
+      name: getCartDisplayName(item, variant),
+      price,
+      qty: currentQty + 1
+    };
+
+    updateSummary();
+    renderMenu();
+  }
+
+  function decreaseQty(itemId){
+    const item = menuItems.find(m => m.id === itemId);
+    if(!item) return;
+
+    const cartKey = getCartKey(itemId);
+    if(!cart[cartKey]) return;
+
+    const currentQty = cart[cartKey].qty - 1;
+
+    if(currentQty <= 0){
+      delete cart[cartKey];
+    } else {
+      cart[cartKey].qty = currentQty;
+    }
+
+    updateSummary();
+    renderMenu();
+  }
+
+  function renderMenu(){
+    const container = document.getElementById('menuContainer');
+    if(!container) return;
+
+    container.innerHTML = '';
+
+    const searchValue = (document.getElementById('menuSearchInput')?.value || '').toLowerCase().trim();
+
+    const visibleItems = menuItems.filter(item => {
+      const categoryMatch = currentFilter === 'all' || item.category === currentFilter;
+      const variantText = item.variants ? item.variants.map(v => `${v.label} ${v.price}`).join(' ') : '';
+      const searchText = `${item.name} ${item.description} ${item.category} ${item.type} ${variantText}`.toLowerCase();
+      return categoryMatch && searchText.includes(searchValue);
+    });
+
+    if(!visibleItems.length){
+      container.innerHTML = `
+        <div class="col-12">
+          <div class="download-card text-center">
+            <h3>No food found</h3>
+            <p class="text-muted mb-0">Try searching Paneer, Chicken, Maggi, Momos, Rice, or Coffee.</p>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    visibleItems.forEach(item => {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4';
+
+      const defaultVariant = item.variants && item.variants.length ? (item.variants.find(v => v.label === selectedVariants[item.id]) || getFullVariant(item)) : null;
+      const defaultCartKey = defaultVariant ? `${item.id}__${defaultVariant.label}` : item.id;
+      const cartQty = cart[defaultCartKey] ? cart[defaultCartKey].qty : 0;
+      const displayPrice = defaultVariant ? `₹${defaultVariant.price}` : getVariantPriceText(item);
+
+      col.innerHTML = `
+        <div class="menu-card">
+          <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop'">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <span class="menu-category-badge">${getCategoryLabel(item.category)}</span>
+            ${getFoodTypeBadge(item.type)}
+          </div>
+
+          <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+            <h5 class="fw-bold mb-0">${item.name}</h5>
+            <span class="badge text-bg-warning px-3 py-2 rounded-pill" id="price-badge-${item.id}">${displayPrice}</span>
+          </div>
+
+          <p class="text-muted small mb-3">${item.description}</p>
+
+          ${item.variants && item.variants.length ? `
+            <label class="form-label small fw-semibold mb-1">Choose Size</label>
+            <select class="form-select mb-3" id="variant-${item.id}" onchange="updateVariantPrice('${item.id}')">
+              ${item.variants.map(v => `
+                <option value="${v.label}" data-price="${v.price}" ${defaultVariant && defaultVariant.label === v.label ? 'selected' : ''}>
+                  ${v.label} - ₹${v.price}
+                </option>
+              `).join('')}
+            </select>
+          ` : ''}
+
+          <div class="d-flex justify-content-between align-items-center gap-2 mt-3 flex-wrap">
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="decreaseQty('${item.id}')">−</button>
+              <input type="number" class="qty-box" id="qty-${item.id}" min="0" value="${cartQty}" readonly>
+              <button type="button" class="qty-btn" onclick="increaseQty('${item.id}')">+</button>
+            </div>
+            <button class="btn btn-main" onclick="addToCart('${item.id}')">${cartQty > 0 ? 'Added' : 'Add to Cart'}</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(col);
+    });
+  }
+
+  function addToCart(itemId){
+    increaseQty(itemId);
+  }
+
+  function quickAddThali(){
+    const thaliItem = menuItems.find(m => m.id === 'thali');
+    if(!thaliItem) return;
+
+    const currentQty = cart['thali'] ? cart['thali'].qty : 0;
+
+    cart['thali'] = {
+      ...thaliItem,
+      cartKey: 'thali',
+      variant: '',
+      qty: currentQty + 1
+    };
+
+    updateSummary();
+    renderMenu();
+  }
+
+  function removeFromCart(cartKey){
+    delete cart[cartKey];
+    updateSummary();
+    renderMenu();
+  }
+
+  function clearCart(resetOrderStatus = true){
+    Object.keys(cart).forEach(key => delete cart[key]);
+    updateSummary();
+    renderMenu();
+    if(resetOrderStatus){
+      resetStatus();
+    }
+  }
+
+  function updateFloatingCart(totalItems){
+    const floatingCartIcon = document.getElementById('floatingCartIcon');
+    const floatingCartCount = document.getElementById('floatingCartCount');
+
+    if(!floatingCartIcon || !floatingCartCount) return;
+
+    if(totalItems > 0){
+      floatingCartIcon.classList.add('show');
+      floatingCartCount.textContent = totalItems;
+    } else {
+      floatingCartIcon.classList.remove('show');
+      floatingCartCount.textContent = '0';
+    }
+  }
+
+  function calculatePacking(items){
+    return items.reduce((sum, item) => {
+      if(item.id === 'thali'){
+        return sum + (item.qty * THALI_PACKING_CHARGE);
+      }
+      return sum;
+    }, 0);
+  }
+
+  function updateSummary(){
+    const cartItems = document.getElementById('cartItems');
+    const subtotalAmount = document.getElementById('subtotalAmount');
+    const packingAmount = document.getElementById('packingAmount');
+    const feeAmount = document.getElementById('feeAmount');
+    const totalAmount = document.getElementById('totalAmount');
+
+    if(!cartItems || !subtotalAmount || !packingAmount || !feeAmount || !totalAmount) return;
+
+    const items = Object.values(cart);
+
+    if(!items.length){
+      cartItems.innerHTML = '<p class="text-muted mb-0">No items selected yet.</p>';
+      subtotalAmount.textContent = '₹0';
+      packingAmount.textContent = '₹0';
+      feeAmount.textContent = '₹0';
+      totalAmount.textContent = '₹0';
+      updateFloatingCart(0);
+      return;
+    }
+
+    let subtotal = 0;
+    let totalItemsCount = 0;
+    cartItems.innerHTML = '';
+
+    items.forEach(item => {
+      const packing = item.id === 'thali' ? item.qty * THALI_PACKING_CHARGE : 0;
+      const baseTotal = item.price * item.qty;
+      const itemTotal = baseTotal + packing;
+
+      subtotal += baseTotal;
+      totalItemsCount += item.qty;
+
+      const row = document.createElement('div');
+      row.className = 'order-item';
+      row.innerHTML = `
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <div class="fw-semibold">${item.type === 'non-veg' ? '🔴' : '🟢'} ${item.name}</div>
+            <div class="small text-muted">Qty: ${item.qty} × ₹${item.price}</div>
+            ${packing ? `<div class="small text-muted">Packing: ₹${packing}</div>` : ''}
+          </div>
+          <div class="text-end">
+            <div class="fw-bold">₹${itemTotal}</div>
+            <button class="btn btn-sm btn-link text-danger p-0" onclick="removeFromCart('${item.cartKey || item.id}')">Remove</button>
+          </div>
+        </div>
+      `;
+      cartItems.appendChild(row);
+    });
+
+    const packing = calculatePacking(items);
+    const fee = 0;
+    const grandTotal = subtotal + packing + fee;
+
+    subtotalAmount.textContent = formatCurrency(subtotal);
+    packingAmount.textContent = formatCurrency(packing);
+    feeAmount.textContent = formatCurrency(fee);
+    totalAmount.textContent = formatCurrency(grandTotal);
+    updateFloatingCart(totalItemsCount);
+  }
+
+  function buildCategoryBlocks(containerId){
+    const container = document.getElementById(containerId);
+    if(!container) return;
+
+    container.innerHTML = '';
+
+    const categoryOrder = [
+      {title:'Thali System', key:'thali'},
+      {title:'Snacks', key:'snacks'},
+      {title:'Main Course', key:'main-course'},
+      {title:'Bread & Rice', key:'bread-rice'},
+      {title:'Beverages', key:'beverages'},
+      {title:'Non Veg', key:'chicken'}
+    ];
+
+    categoryOrder.forEach(category => {
+      const categoryItems = menuItems.filter(item => item.category === category.key);
+      if (!categoryItems.length) return;
+
+      const col = document.createElement('div');
+      col.className = 'col-md-6';
+
+      const rows = categoryItems.map(item => `
+        <div class="download-menu-row">
+          <span>${item.type === 'non-veg' ? '🔴' : '🟢'} ${item.name}</span>
+          <strong>${getMainMenuPriceText(item)}</strong>
+        </div>
+      `).join('');
+
+      col.innerHTML = `
+        <div class="download-category">
+          <h5>${category.title}</h5>
+          ${rows}
+        </div>
+      `;
+      container.appendChild(col);
+    });
+  }
+
+  function renderDownloadMenu(){
+    buildCategoryBlocks('downloadMenuContainer');
+  }
+
+  function renderPrintMenu(){
+    buildCategoryBlocks('printMenuContainer');
+  }
+
+  function openMenuDownloadSheet(){
+    const sheet = document.getElementById('menuDownloadSheet');
+    if(sheet){
+      sheet.classList.add('show');
+    }
+  }
+
+  function closeMenuDownloadSheet(){
+    const sheet = document.getElementById('menuDownloadSheet');
+    if(sheet){
+      sheet.classList.remove('show');
+    }
+  }
+
+  function handleViewMenu(){
+    renderDownloadMenu();
+    openMenuDownloadSheet();
+  }
+
+  function handleDownloadMenu(){
+    renderPrintMenu();
+    setTimeout(() => {
+      window.print();
+    }, 200);
+  }
+
+  function setLiveStatus(type, message = '', eta = '30 mins'){
+    const badge1 = document.getElementById('liveOrderStatusBadge');
+    const text1 = document.getElementById('statusText');
+    const etaText = document.getElementById('estimatedTimeText');
+
+    if(!badge1 || !text1 || !etaText) return;
+
+    badge1.className = 'status-pill';
+    etaText.textContent = eta;
+
+    if(type === 'confirmed'){
+      badge1.classList.add('accepted');
+      badge1.textContent = 'Order Sent';
+      text1.textContent = message || 'Your order was sent successfully.';
+    } else {
+      badge1.classList.add('pending');
+      badge1.textContent = 'Awaiting Order';
+      text1.textContent = 'Order tracking will appear here after placing an order.';
+    }
+  }
+
+  function resetStatus(){
+    setLiveStatus('pending');
+  }
+
+  function togglePaymentScreenshotField(){
+    const paymentMode = document.getElementById('paymentMode').value;
+    const paymentScreenshotWrap = document.getElementById('paymentScreenshotWrap');
+    const paymentScreenshot = document.getElementById('paymentScreenshot');
+
+    if(paymentMode === 'Cash'){
+      paymentScreenshotWrap.style.display = 'none';
+      paymentScreenshot.value = '';
+      paymentScreenshot.removeAttribute('required');
+    } else {
+      paymentScreenshotWrap.style.display = 'block';
+      paymentScreenshot.setAttribute('required', 'required');
+    }
+  }
+
+  function getWhatsappUrl(phone, message){
+    const encodedMessage = encodeURIComponent(message);
+    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+
+    return isMobile
+      ? `whatsapp://send?phone=${phone}&text=${encodedMessage}`
+      : `https://api.whatsapp.com/send?phone=${phone}&text=${encodedMessage}`;
+  }
+
+  function openWhatsappChoiceModal(titleText, numbers, message){
+    const textEl = document.getElementById('whatsappChoiceText');
+    const btnWrap = document.getElementById('whatsappChoiceButtons');
+
+    textEl.textContent = titleText;
+    btnWrap.innerHTML = '';
+
+    numbers.forEach((number, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'whatsapp-choice-btn';
+      button.innerHTML = `Send to WhatsApp Number ${index + 1}<br><small class="text-muted">${number}</small>`;
+      button.onclick = function(){
+        window.location.href = getWhatsappUrl(number, message);
+        if (whatsappChoiceModal) whatsappChoiceModal.hide();
+      };
+      btnWrap.appendChild(button);
+    });
+
+    if (!whatsappChoiceModal) {
+      whatsappChoiceModal = new bootstrap.Modal(document.getElementById('whatsappChoiceModal'));
+    }
+    whatsappChoiceModal.show();
+  }
+
+  function sendMessageToWhatsapp(numbers, message, titleText){
+    if (numbers.length === 1) {
+      window.location.href = getWhatsappUrl(numbers[0], message);
+    } else {
+      openWhatsappChoiceModal(titleText, numbers, message);
+    }
+  }
+
+  const checkoutForm = document.getElementById('checkoutForm');
+  if (checkoutForm) {
+    checkoutForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+
+      if(!isOrderingOpen()){
+        alert('Orders can only be placed between 11:00 AM and 10:00 PM.');
+        updateOrderingAvailability();
+        return;
+      }
+
+      const items = Object.values(cart);
+      if(!items.length){
+        alert('Please add at least one item to place the order.');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const room = document.getElementById('roomNumber').value.trim();
+      const whatsapp = document.getElementById('customerWhatsapp').value.trim();
+      const orderType = document.getElementById('orderType').value;
+      const paymentMode = document.getElementById('paymentMode').value;
+      const specialNote = document.getElementById('specialNote').value.trim() || 'None';
+      const eta = '30 mins';
+
+      if(!orderType){
+        alert('Please select order type: Food Delivery or Dine-In.');
+        return;
+      }
+
+      const screenshotInput = document.getElementById('paymentScreenshot');
+      const paymentScreenshotUploaded = paymentMode === 'Online' && screenshotInput.files.length > 0 ? 'Yes' : 'No';
+
+      if(paymentMode === 'Online' && (!screenshotInput.files || screenshotInput.files.length === 0)){
+        alert('Please upload payment screenshot.');
+        return;
+      }
+
+      const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const packing = calculatePacking(items);
+      const total = subtotal + packing;
+      const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
+
+      if(orderType === 'Delivery' && total < MIN_DELIVERY_ORDER){
+        alert(`Minimum order amount for food delivery is ₹${MIN_DELIVERY_ORDER}.`);
+        return;
+      }
+
+      const orderLinesText = items
+        .map((item, index) => {
+          const baseAmount = item.price * item.qty;
+          const packingAmount = item.id === 'thali' ? item.qty * THALI_PACKING_CHARGE : 0;
+          return `➡️ *${index + 1}. ${item.type === 'non-veg' ? '🔴' : '🟢'} ${item.name}*\n   Qty: *${item.qty}*   |   Base Amount: *₹${baseAmount}*${packingAmount ? `\n   Packing: *₹${packingAmount}*` : ''}`;
+        })
+        .join('\n\n');
+
+      const whatsappMessage = `*🍽️ ROOTS & RECIPES*
+
+━━━━━━━━━━━━━━
+*👤 Customer:* ${name}
+*🏠 Room No:* ${room}
+*📱 WhatsApp:* ${whatsapp}
+*🍴 Order Type:* ${orderType}
+*💳 Payment Mode:* ${paymentMode}
+*📸 Payment Screenshot Uploaded:* ${paymentScreenshotUploaded}
+*🚚 ETA:* ${eta}
+━━━━━━━━━━━━━━
+
+*🔥 ORDER ITEMS 🔥*
+${orderLinesText}
+
+━━━━━━━━━━━━━━
+*🛍️ Total Quantity:* ${totalItems}
+*💰 Subtotal:* *₹${subtotal}*
+*📦 Packing:* *₹${packing}*
+*💰 Total Amount:* *₹${total}*
+*📝 Special Instructions:* ${specialNote}
+━━━━━━━━━━━━━━
+
+${paymentMode === 'Online' ? '⚠️ Please attach the uploaded payment screenshot manually in WhatsApp before sending.' : ''}`;
+
+      const orderData = {
+        name,
+        room,
+        whatsapp,
+        orderType,
+        paymentMode,
+        paymentScreenshotUploaded,
+        eta,
+        totalItems,
+        subtotal,
+        packing,
+        total,
+        specialNote,
+        items: items.map(item => ({
+          id: item.id,
+          name: item.name,
+          qty: item.qty,
+          price: item.price,
+          type: item.type
+        }))
+      };
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          alert('Order could not be stored in Google Sheet: ' + result.message);
+          return;
+        }
+
+        setLiveStatus(
+          'confirmed',
+          'Order stored in Google Sheet and ready to send on WhatsApp.',
+          eta
+        );
+
+        sendMessageToWhatsapp(
+          orderWhatsappNumbers,
+          whatsappMessage,
+          'Choose which WhatsApp number should receive this order.'
+        );
+
+      } catch (error) {
+        console.error('Google Sheet save error:', error);
+        alert('Failed to save order in Google Sheet. Check Apps Script deployment and URL.');
+      }
+    });
+  }
+
+  const enquiryForm = document.getElementById('enquiryForm');
+  if (enquiryForm) {
+    enquiryForm.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const name = document.getElementById('enquiryName').value.trim();
+      const whatsapp = document.getElementById('enquiryWhatsapp').value.trim();
+      const type = document.getElementById('requirementType').value;
+      const food = document.getElementById('foodPreference').value;
+      const moveIn = document.getElementById('moveInDate').value || 'Not specified';
+      const budget = document.getElementById('budgetRange').value.trim() || 'Not specified';
+      const note = document.getElementById('enquiryNote').value.trim() || 'None';
+
+      const enquiryMessage = `*🏠 ROOTS & RECIPES - ROOM ENQUIRY*
+
+━━━━━━━━━━━━━━
+*👤 Name:* ${name}
+*📱 WhatsApp:* ${whatsapp}
+*🏢 Requirement:* ${type}
+*🍽️ Food Option:* ${food}
+*📅 Preferred Move-in:* ${moveIn}
+*💰 Budget:* ${budget}
+*📝 Extra Requirement:* ${note}
+━━━━━━━━━━━━━━`;
+
+      sendMessageToWhatsapp(
+        enquiryWhatsappNumbers,
+        enquiryMessage,
+        'Choose which WhatsApp number should receive this room enquiry.'
+      );
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    const floatingMenuPanel = document.getElementById('floatingMenuPanel');
+    const floatingMenuToggle = e.target.closest('.floating-menu-toggle');
+
+    if(floatingMenuPanel && !floatingMenuToggle){
+      floatingMenuPanel.classList.remove('show');
+    }
+
+  });
+
+  renderMenu();
+  renderDownloadMenu();
+  renderPrintMenu();
+  updateSummary();
+  resetStatus();
+  togglePaymentScreenshotField();
+  updateOrderingAvailability();
+  setInterval(updateOrderingAvailability, 60000);
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
